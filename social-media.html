@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+     <title>AreYouAgency</title>
+    <link rel="icon" type="image/png" href="https://i.top4top.io/p_33318m67m1.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>السوشال ميديا والتسويق | Are You Agency</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --navy: #080912; --purple: #71338a; --glass: rgba(255, 255, 255, 0.12); --border: rgba(255, 255, 255, 0.3); --transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html[lang="ar"] body { font-family: 'Cairo', sans-serif; }
+        html[lang="en"] body { font-family: 'Montserrat', sans-serif; }
+        body { color: var(--navy); overflow-x: hidden; background: #fff; }
+        .mesh-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -2; background: radial-gradient(circle at 20% 30%, #A2D2FF 0%, transparent 40%), radial-gradient(circle at 80% 70%, #CDB4DB 0%, transparent 40%); filter: blur(60px); opacity: 0.6; }
+        .glass { background: var(--glass); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); border: 1px solid var(--border); box-shadow: 0 8px 32px rgba(113, 51, 138, 0.1); }
+        .main-header { position: fixed; top: 0; width: 100%; z-index: 1000; padding: 10px 20px; }
+        nav { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+        .logo-container { display: flex; align-items: center; gap: 15px; text-decoration: none; }
+        .logo-img { height: 60px; border-radius: 50%; }
+        .brand-name { display: flex; font-weight: 900; font-size: 1.5rem; direction: ltr !important; unicode-bidi: bidi-override; }
+        .text-are-you { color: var(--navy); margin-right: 5px; }
+        .text-agency { color: var(--purple); }
+        .nav-right { display: flex; align-items: center; gap: 20px; }
+        .lang-switch { background: var(--navy); color: white; border: 1px solid var(--purple); padding: 8px 18px; border-radius: 20px; cursor: pointer; font-weight: bold; transition: 0.3s; }
+        .hamburger { cursor: pointer; width: 30px; display: flex; flex-direction: column; gap: 5px; }
+        .hamburger span { width: 100%; height: 3px; background: var(--purple); border-radius: 2px; }
+        .side-menu { position: fixed; top: 0; right: -100%; width: 300px; height: 100%; z-index: 999; transition: var(--transition); padding: 100px 30px; }
+        .side-menu.active { right: 0; }
+        .menu-list { list-style: none; }
+        .menu-list li { margin-bottom: 12px; }
+        .menu-list a { text-decoration: none; color: var(--navy); font-weight: bold; display: flex; align-items: center; gap: 12px; font-size: 1.1rem; padding: 10px; border-radius: 10px; transition: 0.3s; }
+        .menu-list a:hover { background: rgba(113, 51, 138, 0.1); color: var(--purple); }
+        .hero { padding: 150px 20px 60px; text-align: center; max-width: 900px; margin: 0 auto; }
+        .hero h1 { font-size: 3.5rem; font-weight: 900; color: var(--navy); line-height: 1.2; }
+        .hero h1 span { color: var(--purple); }
+        .hero p { font-size: 1.2rem; color: #555; margin-top: 20px; }
+        .influencer-card { max-width: 1000px; margin: 50px auto; border-radius: 40px; display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; position: relative; }
+        .inf-image { background: url('https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=800&q=80') center/cover; min-height: 400px; }
+        .inf-content { padding: 50px; display: flex; flex-direction: column; justify-content: center; }
+        .countdown { display: flex; gap: 15px; margin: 25px 0; }
+        .time-box { background: var(--navy); color: var(--purple); padding: 10px; border-radius: 12px; min-width: 70px; text-align: center; }
+        .time-box span { display: block; font-size: 1.5rem; font-weight: 900; }
+        .time-box small { font-size: 0.7rem; color: #fff; text-transform: uppercase; }
+        .services-section { padding: 80px 20px; max-width: 1200px; margin: 0 auto; }
+        .grid-title { margin-bottom: 40px; text-align: center; font-weight: 900; }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; }
+        .service-card { padding: 40px 25px; border-radius: 30px; text-align: center; transition: var(--transition); cursor: pointer; position: relative; overflow: hidden; }
+        .service-card i { font-size: 3rem; color: var(--purple); margin-bottom: 20px; transition: 0.3s; }
+        .service-card:hover { transform: translateY(-15px); box-shadow: 0 20px 40px rgba(113, 51, 138, 0.3); border-color: var(--purple); background: #fff; }
+        .service-card:hover i { transform: scale(1.2); color: var(--navy); }
+        .portfolio-section { padding: 60px 20px; max-width: 1200px; margin: 0 auto; }
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; }
+        .gallery-item { height: 250px; border-radius: 20px; background-size: cover; background-position: center; transition: 0.3s; cursor: pointer; filter: grayscale(100%); }
+        .gallery-item:hover { filter: grayscale(0%); transform: scale(1.05); }
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); backdrop-filter: blur(5px); z-index: 2000; display: none; align-items: center; justify-content: center; padding: 20px; }
+        .modal-box { max-width: 500px; width: 100%; border-radius: 30px; padding: 40px; text-align: center; position: relative; }
+        .close-modal { position: absolute; top: 20px; left: 20px; cursor: pointer; font-size: 1.5rem; color: var(--purple); }
+        input, textarea { width: 100%; padding: 12px; margin-top: 10px; border-radius: 10px; border: 1px solid #ddd; font-family: 'Cairo'; }
+        .btn-main { padding: 12px 35px; border-radius: 12px; border: none; font-weight: 900; cursor: pointer; background: var(--purple); color: white; transition: 0.3s; display: inline-block; text-decoration: none; }
+        .btn-main:hover { background: var(--navy); transform: scale(1.05); }
+        .main-footer { margin-top: 80px; padding: 50px 20px; text-align: center; }
+        .footer-content { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+        .social-links a { color: var(--purple); font-size: 1.5rem; margin: 0 10px; transition: 0.3s; }
+        .footer-nav a { text-decoration: none; color: var(--navy); font-weight: bold; margin: 0 10px; }
+        @media (max-width: 768px) { .influencer-card { grid-template-columns: 1fr; } .hero h1 { font-size: 2.2rem; } .footer-content { flex-direction: column; gap: 20px; } }
+		/* --- نظام جرس التنبيهات --- */
+        .notification-wrapper { position: relative; display: flex; align-items: center; }
+        .notification-bell { color: var(--navy); font-size: 1.4rem; cursor: pointer; position: relative; margin-left: 20px; transition: 0.3s; }
+        .notification-bell:hover { color: var(--purple); transform: scale(1.1); }
+        html[lang="en"] .notification-bell { margin-left: 0; margin-right: 20px; }
+
+        .notification-badge { position: absolute; top: -5px; right: -8px; background: #e74c3c; color: white; font-size: 0.65rem; padding: 2px 6px; border-radius: 50%; font-weight: 900; box-shadow: 0 2px 5px rgba(0,0,0,0.2); display: flex; align-items: center; justify-content: center; animation: pulse 2s infinite; }
+        @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(231, 76, 60, 0.7); } 70% { box-shadow: 0 0 0 10px rgba(231, 76, 60, 0); } 100% { box-shadow: 0 0 0 0 rgba(231, 76, 60, 0); } }
+
+        .notification-dropdown { position: absolute; top: 50px; left: -10px; width: 320px; background: rgba(255,255,255,0.95); backdrop-filter: blur(20px); border-radius: 15px; box-shadow: 0 15px 40px rgba(0,0,0,0.2); border: 1px solid var(--border); display: none; flex-direction: column; overflow: hidden; z-index: 3000; }
+        .notification-dropdown.active { display: flex; animation: fadeInDown 0.3s ease; }
+        @keyframes fadeInDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .notif-header { padding: 15px; background: var(--purple); color: white; font-weight: bold; display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem; }
+        .notif-header i { cursor: pointer; opacity: 0.8; transition: 0.3s; }
+        .notif-header i:hover { opacity: 1; transform: scale(1.1); }
+
+        .notif-list { max-height: 350px; overflow-y: auto; text-align: right; }
+        .notif-item { padding: 15px; border-bottom: 1px solid #eee; cursor: pointer; transition: 0.3s; display: flex; flex-direction: column; gap: 5px; }
+        html[lang="en"] .notif-item { text-align: left; }
+        .notif-item:hover { background: rgba(113, 51, 138, 0.05); }
+        .notif-item.unread { background: rgba(113, 51, 138, 0.1); border-right: 4px solid var(--purple); }
+        html[lang="en"] .notif-item.unread { border-right: none; border-left: 4px solid var(--purple); }
+
+        .notif-title { font-weight: 900; font-size: 0.9rem; color: var(--navy); }
+        .notif-desc { font-size: 0.8rem; color: #555; line-height: 1.4; }
+        .notif-time { font-size: 0.7rem; color: #999; }
+    </style>
+</head>
+<body>
+    <div class="mesh-bg"></div>
+    <header class="main-header glass">
+        <nav>
+            <a href="index.html" class="logo-container">
+                <img src="https://b.top4top.io/p_3691zlrwu1.jpg" alt="Logo" class="logo-img">
+                <div class="brand-name"><span class="text-are-you">Are You</span><span class="text-agency">Agency</span></div>
+            </a>
+            <div class="nav-right">
+    <!-- جرس التنبيهات الجديد -->
+    <div class="notification-wrapper">
+        <div class="notification-bell" onclick="toggleNotifications()">
+            <i class="fas fa-bell"></i>
+            <span class="notification-badge" id="notifBadge" style="display:none;">0</span>
+        </div>
+        <div class="notification-dropdown" id="notifDropdown">
+            <div class="notif-header">
+                <span><i class="fas fa-bell"></i> الإشعارات</span>
+                <i class="fas fa-check-double" onclick="markAllAsRead()" title="تحديد الكل كمقروء"></i>
+            </div>
+            <div class="notif-list" id="notifList"></div>
+        </div>
+    </div>
+
+    <!-- اسم المستخدم -->
+    <a href="profile.html" style="text-decoration:none; display:flex; align-items:center;">
+        <span id="userDisplayName" style="font-weight: 900; color: var(--purple); margin-left: 15px; font-size: 0.9rem; cursor:pointer;"></span>
+    </a>
+    
+    <!-- زر الهامبرغر -->
+    <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+</div>
+        </nav>
+    </header>
+    <aside class="side-menu glass" id="sideMenu">
+    <ul class="menu-list">
+        <li><a href="index.html" data-i18n="m1"><i class="fas fa-home"></i> الرئيسية</a></li>
+        <li><a href="academy.html" data-i18n="m2"><i class="fas fa-graduation-cap"></i> الأكاديمية</a></li>
+        <li><a href="cv-builder.html" data-i18n="m3"><i class="fas fa-file-invoice"></i> سيفيي</a></li>
+        <li><a href="social-media.html" data-i18n="m4"><i class="fas fa-hashtag"></i> السوشال ميديا</a></li>
+        <li><a href="consultations.html" data-i18n="m5"><i class="fas fa-handshake"></i> استشاراتي</a></li>
+        <li><a href="profile.html"><i class="fas fa-user"></i> حسابي</a></li>
+        
+        <!-- زر تغيير اللغة الجديد جوا المنيو -->
+        <li><a href="#" onclick="toggleLanguage(); return false;"><i class="fas fa-globe"></i> <span id="langBtnText">English</span></a></li>
+        
+        <li class="logout-item"><a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> تسجيل الخروج</a></li>
+    </ul>
+</aside>
+    <main>
+        <section class="hero"><h1 data-i18n="hero-h">اصنع <span>تأثيرك الخاص</span> في العالم الرقمي</h1><p data-i18n="hero-p">من الصفر إلى الاحتراف في إدارة وتسويق المحتوى</p></section>
+        <section class="influencer-card glass">
+            <div class="inf-image"></div>
+            <div class="inf-content">
+                <h2 data-i18n="inf-h">دورة: كيف تصبح مؤثراً؟</h2><p style="margin-top:10px;" data-i18n="inf-d">تدريب مكثف على صناعة المحتوى، الكاريزما الرقمية، والتعامل مع الخوارزميات.</p>
+                <div class="countdown" id="countdown"><div class="time-box"><span id="days">00</span><small data-i18n="days">يوم</small></div><div class="time-box"><span id="hours">00</span><small data-i18n="hours">ساعة</small></div><div class="time-box"><span id="mins">00</span><small data-i18n="mins">دقيقة</small></div></div>
+                <button class="btn-main" onclick="openOrderModal('دورة المؤثرين')" data-i18n="btn-reg">سجل الآن في الدفعة القادمة</button>
+            </div>
+        </section>
+        <section class="services-section">
+            <h2 class="grid-title" data-i18n="serv-h">خدمات الإدارة والتسويق</h2>
+            <div class="services-grid">
+                <div class="service-card glass" onclick="openOrderModal('إدارة المحتوى')"><i class="fas fa-edit"></i><h3 data-i18n="s1-t">إدارة المحتوى</h3><p data-i18n="s1-d">نشر يومي وتفاعل ذكي مع الجمهور.</p></div>
+                <div class="service-card glass" onclick="openOrderModal('تخطيط استراتيجي')"><i class="fas fa-chess"></i><h3 data-i18n="s2-t">إدارة وتخطيط محتوى</h3><p data-i18n="s2-d">استراتيجية كاملة للأهداف والنمو.</p></div>
+                <div class="service-card glass" onclick="openOrderModal('دراسة وتحليل')"><i class="fas fa-chart-pie"></i><h3 data-i18n="s3-t">دراسة وتحليل الصفحات</h3><p data-i18n="s3-d">تحليل المنافسين وتقارير الأداء.</p></div>
+                <div class="service-card glass" onclick="openOrderModal('استشارة تسويقية')"><i class="fas fa-lightbulb"></i><h3 data-i18n="s4-t">استشارات المحتوى</h3><p data-i18n="s4-d">جلسات خاصة لتطوير أفكارك الإبداعية.</p></div>
+            </div>
+        </section>
+        <section class="portfolio-section">
+            <h2 class="grid-title" data-i18n="port-h">نماذج من أعمالنا</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item glass" style="background-image: url('https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?auto=format&fit=crop&w=400&q=80')"></div>
+                <div class="gallery-item glass" style="background-image: url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=400&q=80')"></div>
+                <div class="gallery-item glass" style="background-image: url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=400&q=80')"></div>
+                <div class="gallery-item glass" style="background-image: url('https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=400&q=80')"></div>
+            </div>
+        </section>
+    </main>
+    <div class="modal-overlay" id="orderModal">
+        <div class="modal-box glass"><i class="fas fa-times close-modal" onclick="closeModal()"></i><h2 id="modalServiceTitle">طلب الخدمة</h2><p data-i18n="modal-p">يرجى تعبئة البيانات وسنتواصل معك فوراً.</p><form id="orderForm" onsubmit="event.preventDefault(); alert('تم استلام طلبك بنجاح!')"><input type="text" placeholder="رابط صفحتك (أو اسم الحساب)" required><textarea placeholder="ملاحظات إضافية أو أهدافك من الخدمة" rows="4"></textarea><br><br><button type="submit" class="btn-main" data-i18n="btn-send">إرسال الطلب</button></form></div>
+    </div>
+    <footer class="main-footer glass">
+        <div class="footer-content">
+          <div class="social-links">
+                <a href="https://www.facebook.com/share/1AzrB7uaAF/?mibextid=wwXIfr" target="_blank"><i class="fab fa-facebook"></i></a>
+                <a href="https://www.instagram.com/areyouagency?igsh=MTJ6a2RuZXc2YWs0bQ%3D%3D&utm_source=qr" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="https://wa.me/962779268091?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20Are%20You%20Agency" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                <a href="mailto:areyouagency@gmail.com"><i class="fas fa-envelope"></i></a>
+            </div>
+            <div class="footer-nav">
+                <a href="https://wa.me/962779268091?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20Are%20You%20Agency" target="_blank" data-i18n="f-c">تواصل معنا</a> | 
+                <a href="https://wa.me/962779268091?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20Are%20You%20Agency" target="_blank" data-i18n="f-s">الدعم الفني</a>
+            </div>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+    <script>
+        function toggleMenu() { document.getElementById('sideMenu').classList.toggle('active'); }
+        const targetDate = new Date().getTime() + (7 * 24 * 60 * 60 * 1000);
+        setInterval(() => { const now = new Date().getTime(); const diff = targetDate - now; document.getElementById('days').innerText = Math.floor(diff / (1000 * 60 * 60 * 24)); document.getElementById('hours').innerText = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)); document.getElementById('mins').innerText = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60)); }, 1000);
+        function openOrderModal(serviceName) { document.getElementById('modalServiceTitle').innerText = "طلب خدمة: " + serviceName; document.getElementById('orderModal').style.display = 'flex'; }
+        function closeModal() { document.getElementById('orderModal').style.display = 'none'; }
+        window.onclick = function(e) { if (e.target.id === 'orderModal') closeModal(); if (!e.target.closest('.hamburger') && !e.target.closest('.side-menu')) document.getElementById('sideMenu').classList.remove('active'); }
+    </script>
+</body>
+</html>

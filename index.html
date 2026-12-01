@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+      <meta charset="UTF-8">
+    <title>AreYouAgency</title>
+    <link rel="icon" type="image/jpeg" href="https://j.top4top.io/p_3696x68up1.jpg">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Are You Agency | الرئيسية</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="language.js"></script>
+</head>
+<body>
+    <div class="mesh-bg"></div>
+
+    <!-- زر واتساب -->
+    <a href="https://wa.me/962779268091?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20Are%20You%20Agency" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp" style="font-size: 24px;"></i>
+        <span data-i18n="wa-text">تواصل معنا</span>
+    </a>
+
+    <header class="main-header glass">
+        <nav>
+            <a href="index.html" class="logo-container">
+                <img src="https://b.top4top.io/p_3691zlrwu1.jpg" alt="Logo" class="logo-img">
+                <div class="brand-name"><span class="text-are-you">Are You</span><span class="text-agency">Agency</span></div>
+            </a>
+            <div class="nav-right">
+    
+    <div class="notification-wrapper">
+        <div class="notification-bell" onclick="toggleNotifications()">
+            <i class="fas fa-bell"></i>
+            <span class="notification-badge" id="notifBadge" style="display:none;">0</span>
+        </div>
+        <div class="notification-dropdown" id="notifDropdown">
+            <div class="notif-header">
+                <span><i class="fas fa-bell"></i> الإشعارات</span>
+                <i class="fas fa-check-double" onclick="markAllAsRead()" title="تحديد الكل كمقروء"></i>
+            </div>
+            <div class="notif-list" id="notifList"></div>
+        </div>
+    </div>
+
+    <a href="profile.html" style="text-decoration:none; display:flex; align-items:center;">
+        <span id="userDisplayName" style="font-weight: 900; color: var(--purple); margin-left: 15px; font-size: 0.9rem; cursor:pointer;"></span>
+    </a>
+    
+    <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+</div>
+        </nav>
+    </header>
+
+    <aside class="side-menu glass" id="sideMenu">
+    <ul class="menu-list">
+        <li><a href="index.html" data-i18n="m1"><i class="fas fa-home"></i> الرئيسية</a></li>
+        <li><a href="academy.html" data-i18n="m2"><i class="fas fa-graduation-cap"></i> الأكاديمية</a></li>
+        <li><a href="cv-builder.html" data-i18n="m3"><i class="fas fa-file-invoice"></i> سيفيي</a></li>
+        <li><a href="consultations.html" data-i18n="m5"><i class="fas fa-handshake"></i> استشاراتي</a></li>
+        <li><a href="social-media.html" data-i18n="m4"><i class="fas fa-hashtag"></i> السوشال ميديا</a></li>
+        <li><a href="profile.html"><i class="fas fa-user"></i> حسابي</a></li>
+        
+        <!-- زر تغيير اللغة الجديد في المنيو -->
+        <li><a href="#" onclick="toggleLanguage(); return false;"><i class="fas fa-globe"></i> <span id="langBtnText">English</span></a></li>
+        
+        <!-- زر تسجيل الخروج -->
+        <li class="logout-item"><a href="#" id="logoutBtn" data-i18n="nav-logout"><i class="fas fa-sign-out-alt"></i> تسجيل الخروج</a></li>
+    </ul>
+</aside>
+    <main class="hero-section">
+        <div class="hero-text glass">
+            <h1 data-i18n="h-title">حيث تلتقي الرؤية بالنتائج الملموسة</h1>
+            <p data-i18n="h-desc">نقودك نحو القمة والتميز</p>
+        </div>
+        <div class="admin-slider glass">
+            <div class="slides">
+                <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1200&q=80')"></div>
+                <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=80')"></div>
+            </div>
+        </div>
+    </main>
+
+    <section class="services-container">
+        <div class="services-grid">
+            <div class="card glass">
+                <i class="fas fa-calendar-alt icon"></i>
+                <h3 data-i18n="s1-t">حجز استشارة</h3>
+                <p data-i18n="s1-d">جلسات توجيه مهني احترافية.</p>
+                <button class="card-btn" onclick="location.href='consultations.html'" data-i18n="btn">احجز الآن</button>
+            </div>
+            <div class="card glass">
+                <i class="fas fa-address-card icon"></i>
+                <h3 data-i18n="s3-t">بناء CV</h3>
+                <p data-i18n="s3-d">سيرة ذاتية متوافقة مع أنظمة الـ ATS.</p>
+                <button class="card-btn" onclick="location.href='cv-builder.html'" data-i18n="btn-cv">ابدأ البناء</button>
+            </div>
+            <div class="card glass">
+                <i class="fas fa-laptop-code icon"></i>
+                <h3 data-i18n="s2-t">الأكاديمية</h3>
+                <p data-i18n="s2-d">كورسات مهنية متطورة.</p>
+                <button class="card-btn" onclick="location.href='academy.html'" data-i18n="btn">استعرض</button>
+            </div>
+            <div class="card glass">
+                <i class="fab fa-instagram icon"></i>
+                <h3 data-i18n="s4-t">السوشال ميديا</h3>
+                <p data-i18n="s4-d">بناء الهوية الشخصية الرقمية.</p>
+                <button class="card-btn" onclick="location.href='social-media.html'" data-i18n="btn">ابدأ الآن</button>
+            </div>
+        </div>
+    </section>
+
+    <footer class="main-footer glass">
+        <div class="footer-content">
+            <div class="logo-container">
+                <img src="https://b.top4top.io/p_3691zlrwu1.jpg" alt="Logo" class="logo-img">
+                <div class="brand-name"><span class="text-are-you">Are You</span>&nbsp;<span class="text-agency">Agency</span></div>
+          <div class="social-links">
+                <a href="https://www.facebook.com/share/1AzrB7uaAF/?mibextid=wwXIfr" target="_blank"><i class="fab fa-facebook"></i></a>
+                <a href="https://www.instagram.com/areyouagency?igsh=MTJ6a2RuZXc2YWs0bQ%3D%3D&utm_source=qr" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="https://wa.me/962779268091?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20Are%20You%20Agency" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                <a href="mailto:areyouagency@gmail.com"><i class="fas fa-envelope"></i></a>
+            </div>
+            <div class="footer-nav">
+                <a href="https://wa.me/962779268091?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20Are%20You%20Agency" target="_blank" data-i18n="f-contact">تواصل معنا</a> | 
+                <a href="https://wa.me/962779268091?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20Are%20You%20Agency" target="_blank" data-i18n="f-support">الدعم الفني</a> | 
+                <a href="#" data-i18n="f-terms">الشروط</a>
+            </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+    import { getDatabase, ref, update } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyD29RoNaWpF08jHNPyUJ8wR0OseZI78m6o",
+        authDomain: "areyouagency-web.firebaseapp.com",
+        databaseURL: "https://areyouagency-web-default-rtdb.firebaseio.com",
+        projectId: "areyouagency-web"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    // دالة الترقية الإجبارية
+    async function forceUpgrade() {
+        const user = JSON.parse(localStorage.getItem('currentUser'));
+        if (user && user.email === "أكتب_إيميلك_هنا_بالضبط") { 
+            try {
+                // تحديث الرتبة في قاعدة البيانات
+                await update(ref(db, 'users/' + "أكتب_الـ_ID_الخاص_بك_هنا"), {
+                    role: "super_admin"
+                });
+                
+                // تحديث البيانات محلياً في المتصفح أيضاً
+                user.role = "super_admin";
+                localStorage.setItem('currentUser', JSON.stringify(user));
+                
+                alert("تمت ترقيتك لـ Super Admin بنجاح! سيتم إعادة تحميل الصفحة.");
+                window.location.reload();
+            } catch (e) {
+                console.error("خطأ في الترقية:", e);
+            }
+        }
+    }
+    // تشغيل الدالة فوراً عند فتح الصفحة
+    forceUpgrade();
+</script>
+</html>

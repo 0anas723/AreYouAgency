@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV Builder</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        :root {
+            --navy: #080912;
+            --purple: #71338a;
+            --glass: rgba(255, 255, 255, 0.2);
+            --border: rgba(255, 255, 255, 0.4);
+        }
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Cairo', 'Montserrat', sans-serif;
+        }
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        .hero-section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 60px 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        .hero-section h1 {
+            color: var(--navy);
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        .hero-section p {
+            color: #666;
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+        }
+        .btn-main {
+            background: linear-gradient(135deg, var(--purple), #9b59b6);
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin: 15px;
+            box-shadow: 0 10px 25px rgba(113, 51, 138, 0.3);
+        }
+        .btn-main:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(113, 51, 138, 0.4);
+        }
+        .btn-secondary {
+            background: transparent;
+            color: var(--purple);
+            border: 3px solid var(--purple);
+            padding: 18px 40px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin: 15px;
+        }
+        .btn-secondary:hover {
+            background: var(--purple);
+            color: white;
+            transform: translateY(-3px);
+        }
+        .features-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        .feature-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--purple), #9b59b6);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 2rem;
+            color: white;
+        }
+        .feature-title {
+            color: var(--navy);
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        .feature-desc {
+            color: #666;
+            line-height: 1.6;
+        }
+        .modal {
+            background: rgba(0, 0, 0, 0.5);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        .modal-content {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 600px;
+            width: 90%;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        .modal-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .modal-header h2 {
+            color: var(--navy);
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+        .modal-header p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+        .form-group {
+            margin-bottom: 25px;
+        }
+        .form-group label {
+            font-weight: 600;
+            color: var(--navy);
+            margin-bottom: 8px;
+            display: block;
+        }
+        .form-group input,
+        .form-group textarea {
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 12px 15px;
+            font-size: 1rem;
+            width: 100%;
+            transition: all 0.3s;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--purple);
+            box-shadow: 0 0 0 0.2rem rgba(113, 51, 138, 0.25);
+        }
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        .btn-modal {
+            background: var(--purple);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin: 5px;
+        }
+        .btn-modal:hover {
+            background: #9b59b6;
+            transform: translateY(-2px);
+        }
+        .btn-modal-secondary {
+            background: transparent;
+            color: var(--purple);
+            border: 2px solid var(--purple);
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin: 5px;
+        }
+        .btn-modal-secondary:hover {
+            background: var(--purple);
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="main-container">
+        <!-- Navbar -->
+        <header class="main-header glass">
+            <nav>
+                <a href="index.html" class="logo-container">
+                    <img src="https://b.top4top.io/p_3691zlrwu1.jpg" alt="Logo" class="logo-img">
+                    <div class="brand-name"><span class="text-are-you">Are You</span><span class="text-agency">Agency</span></div>
+                </a>
+                <div class="nav-right">
+                    <div class="notification-wrapper">
+                        <div class="notification-bell" onclick="toggleNotifications()">
+                            <i class="fas fa-bell"></i>
+                            <span class="notification-badge" id="notifBadge" style="display:none;">0</span>
+                        </div>
+                        <div class="notification-dropdown" id="notifDropdown">
+                            <div class="notif-header">
+                                <span><i class="fas fa-bell"></i> الإشعارات</span>
+                                <i class="fas fa-check-double" onclick="markAllAsRead()" title="تحديد الكل كمقروء"></i>
+                            </div>
+                            <div class="notif-list" id="notifList"></div>
+                        </div>
+                    </div>
+                    <a href="profile.html" style="text-decoration:none; display:flex; align-items:center;">
+                        <span id="userDisplayName" style="font-weight: 900; color: var(--purple); margin-left: 15px; font-size: 0.9rem; cursor:pointer;"></span>
+                    </a>
+                    <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+                </div>
+            </nav>
+        </header>
+
+        <div class="hero-section">
+            <h1>Build Your Professional CV</h1>
+            <div class="d-flex justify-content-center gap-3">
+                <button class="btn-main" onclick="window.location.href='web-builder.html'">Web CV</button>
+                <button class="btn-secondary" onclick="showPDFCVModal()">PDF/Word CV</button>
+            </div>
+        </div>
+
+        <!-- PDF/Word CV Modal -->
+        <div class="modal" id="pdfCVModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Create Your Professional CV</h2>
+                    <p>Build your document from scratch with AI assistance</p>
+                </div>
+                <form id="cvForm">
+                    <div class="form-group">
+                        <label>Full Name *</label>
+                        <input type="text" id="fullName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Job Title *</label>
+                        <input type="text" id="jobTitle" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email *</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone</label>
+                        <input type="tel" id="phone">
+                    </div>
+                    <div class="form-group">
+                        <label>Location</label>
+                        <input type="text" id="location">
+                    </div>
+                    <div class="form-group">
+                        <label>LinkedIn</label>
+                        <input type="url" id="linkedin" placeholder="https://linkedin.com/in/username">
+                    </div>
+                    <div class="form-group">
+                        <label>Profile Summary</label>
+                        <textarea id="bio" placeholder="Write a brief summary about yourself..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Skills (comma separated)</label>
+                        <input type="text" id="skills" placeholder="e.g., JavaScript, Python, Project Management">
+                    </div>
+                    <div class="form-group">
+                        <label>Languages (comma separated)</label>
+                        <input type="text" id="languages" placeholder="e.g., English, Arabic, French">
+                    </div>
+                    <div class="form-group">
+                        <label>Experience (one per line)</label>
+                        <textarea id="experience" rows="6" placeholder="Job Title - Company Name (Start Year - End Year)&#10;Description of responsibilities and achievements..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Education (one per line)</label>
+                        <input type="text" id="education" placeholder="Degree - School Name (Year)">
+                    </div>
+                    <div class="d-flex justify-content-between">
+                        <button type="button" class="btn-modal-secondary" onclick="closeModal()">Cancel</button>
+                        <button type="button" class="btn-modal" onclick="processCVData()">Create CV</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="templates.js"></script>
+        <script src="language.js"></script>
+        <script>
+            // Firebase configuration and initialization
+            const firebaseConfig = {
+                apiKey: "AIzaSyD29RoNaWpF08jHNPyUJ8wR0OseZI78m6o",
+                authDomain: "areyouagency-web.firebaseapp.com",
+                databaseURL: "https://areyouagency-web-default-rtdb.firebase.com",
+                projectId: "areyouagency-web",
+                storageBucket: "areyouagency-web.appspot.com",
+                messagingSenderId: "1060931252199",
+                appId: "1:1060931252199:web:5317f22ddcf1c42f0b0942",
+                measurementId: "G-D20P9H13M5"
+            };
+
+            // Initialize Firebase
+            const app = initializeApp(firebaseConfig);
+            const auth = getAuth(app);
+            const db = getDatabase(app);
+
+            // Global variables
+            let currentUser = null;
+            let userData = null;
+
+            // Fetch user data from Firebase
+            function fetchUserData() {
+                return new Promise((resolve, reject) => {
+                    const user = auth.currentUser;
+                    if (!user) {
+                        reject(new Error('User not authenticated'));
+                        return;
+                    }
+
+                    const userRef = ref(db, `users/${user.uid}`);
+                    onValue(userRef, (snapshot) => {
+                        const data = snapshot.val();
+                        if (data) {
+                            currentUser = {
+                                email: user.email,
+                                name: user.displayName,
+                                role: data.role || 'user'
+                            };
+                            userData = {
+                                fullName: data.fullName || user.displayName || 'John Doe',
+                                jobTitle: data.jobTitle || 'Professional',
+                                email: user.email,
+                                phone: data.phone || '',
+                                location: data.location || '',
+                                avatar: data.avatar || '',
+                                bio: data.bio || '',
+                                experience: data.experience || [],
+                                education: data.education || [],
+                                skills: data.skills || '',
+                                languages: data.languages || '',
+                                linkedin: data.linkedin || '',
+                                website: data.website || '',
+                                whatsapp: data.whatsapp || ''
+                            };
+                            resolve(userData);
+                        } else {
+                            reject(new Error('User data not found'));
+                        }
+                    });
+                });
+            }
+
+            // Show PDF CV Modal
+            function showPDFCVModal() {
+                document.getElementById('pdfCVModal').style.display = 'flex';
+            }
+
+            // Close Modal
+            function closeModal() {
+                document.getElementById('pdfCVModal').style.display = 'none';
+            }
+
+            // Process CV data
+            function processCVData() {
+                const form = document.getElementById('cvForm');
+                if (!form.checkValidity()) {
+                    form.reportValidity();
+                    return;
+                }
+
+                const userData = {
+                    fullName: document.getElementById('fullName').value,
+                    jobTitle: document.getElementById('jobTitle').value,
+                    email: document.getElementById('email').value,
+                    phone: document.getElementById('phone').value,
+                    location: document.getElementById('location').value,
+                    bio: document.getElementById('bio').value,
+                    skills: document.getElementById('skills').value,
+                    languages: document.getElementById('languages').value,
+                    linkedin: document.getElementById('linkedin').value,
+                    experience: parseExperience(document.getElementById('experience').value),
+                    education: parseEducation(document.getElementById('education').value)
+                };
+
+                // Save to Firebase
+                saveCVData(userData);
+
+                // Show template selection
+                showTemplateSelection(userData);
+            }
+
+            // Parse experience
+            function parseExperience(text) {
+                const lines = text.split('\n').filter(line => line.trim());
+                return lines.map(line => {
+                    const parts = line.split('-');
+                    const title = parts[0].trim();
+                    const rest = parts.slice(1).join('-').trim();
+                    const companyMatch = rest.match(/(.*)\(([\d-]+)\)/);
+                    if (companyMatch) {
+                        return {
+                            title: title,
+                            company: companyMatch[1].trim(),
+                            period: companyMatch[2].trim()
+                        };
+                    }
+                    return { title: title, company: rest, period: '' };
+                });
+            }
+
+            // Parse education
+function parseEducation(text) {
+                const lines = text.split('\n').filter(line => line.trim());
+                return lines.map(line => {
+                    const parts = line.split('-');
+                    const degree = parts[0].trim();
+                    const rest = parts.slice(1).join('-').trim();
+                    const schoolMatch = rest.match(/(.*)\(([\d]+)\)/);
+                    if (schoolMatch) {
+                        return {
+                            degree: degree,
+                            school: schoolMatch[1].trim(),
+                            year: schoolMatch[2].trim()
+                        };
+                    }
+                    return { degree: degree, school: rest, year: '' };
+                });
+            }
+
+            // Save CV data to Firebase
+            function saveCVData(data) {
+                const user = auth.currentUser;
+                if (user) {
+                    const userRef = ref(db, `users/${user.uid}/cv_data`);
+                    set(userRef, data).catch(error => {
+                        console.error('Error saving CV data:', error);
+                    });
+                }
+            }
+
+            // Show template selection
+            function showTemplateSelection(userData) {
+                const templateHTML = `
+                    <div class="modal fade" id="templateModal" tabindex="-1">
+                        <div class="modal-dialog modal-lg">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title">Choose Template</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <div class="template-selection" id="templateCards"></div>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                document.body.insertAdjacentHTML('beforeend', templateHTML);
+                const modal = new bootstrap.Modal(document.getElementById('templateModal'));
+                modal.show();
+
+                // Populate template cards
+                const templateCards = document.getElementById('templateCards');
+                CVTemplates.getAllTemplates().forEach(template => {
+                    const card = document.createElement('div');
+                    card.className = 'template-card';
+                    card.innerHTML = `
+                        <div class="template-name">${template.name}</div>
+                        <div class="template-desc">${template.description}</div>
+                        <div class="template-preview">
+                            <h4>Preview</h4>
+                            <p>Template preview will be shown here</p>
+                        </div>
+                    `;
+                    card.addEventListener('click', () => selectTemplate(template.id, userData));
+                    templateCards.appendChild(card);
+                });
+            }
+
+            // Select template
+            function selectTemplate(templateId, userData) {
+                const template = CVTemplates.getTemplate(templateId);
+                if (template) {
+                    const lang = document.documentElement.lang || 'en';
+                    const cvContent = template.render(userData, lang);
+
+                    // Show preview and export options
+                    showPreviewAndExport(cvContent, userData, template);
+                }
+            }
+
+            // Show preview and export options
+            function showPreviewAndExport(cvContent, userData, template) {
+                const previewHTML = `
+                    <div class="modal fade" id="previewModal" tabindex="-1">
+                        <div class="modal-dialog modal-xl">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title">CV Preview</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <div class="template-preview">
+                                        ${cvContent}
+                                    </div>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                    <button type="button" class="btn btn-primary" onclick="exportPDF('${template.name}', '${userData.fullName}')">Export PDF</button>
+                                    <button type="button" class="btn btn-success" onclick="exportWord('${template.name}', '${userData.fullName}')">Export Word</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                document.body.insertAdjacentHTML('beforeend', previewHTML);
+                const modal = new bootstrap.Modal(document.getElementById('previewModal'));
+                modal.show();
+            }
+
+            // Export PDF
+            function exportPDF(templateName, fullName) {
+                const { jsPDF } = window.jspdf;
+                const doc = new jsPDF();
+                doc.html(document.querySelector('.template-preview'), {
+                    callback: function (doc) {
+                        doc.save(`${fullName.replace(/ /g, '_')}_${templateName.replace(/ /g, '_')}.pdf`);
+                    },
+                    x: 10,
+                    y: 10,
+                    width: 210, // A4 width in mm
+                    windowWidth: 650
+                });
+            }
+
+// Export Word
+            function exportWord(templateName, fullName) {
+                const lang = document.documentElement.lang || 'en';
+                const docxContent = `
+                    <w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+                        <w:body>
+                            ${CVTemplates.getTemplateByName(templateName).render(userData, lang)}
+                        </w:body>
+                    </w:document>
+                `;
+
+                try {
+                    const zip = new PizZip();
+                    zip.file("word/document.xml", docxContent);
+                    const doc = new docxtemplater(zip, { paragraphLoop: true, linebreaks: true });
+                    doc.setData(userData);
+                    doc.render();
+
+                    const out = doc.getZip().generate({
+                        type: "blob",
+                        mimeType: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                    });
+                    saveAs(out, `${fullName.replace(/ /g, '_')}_${templateName.replace(/ /g, '_')}.docx`);
+                } catch (error) {
+                    console.error("Error exporting to Word:", error);
+                    alert("Error exporting to Word. Check console for details.");
+                }
+            }
+
+            document.addEventListener('DOMContentLoaded', () => {
+                // Apply language on load
+                applyLanguage(document.documentElement.lang || 'en');
+            });
+        </script>
+    </div>
+</body>
+
+</html>
+</task_progress>
+</write_to_file>

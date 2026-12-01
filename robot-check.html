@@ -1,0 +1,96 @@
+<!-- START OF FILE robot-check.html -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+     <title>AreYouAgency</title>
+    <link rel="icon" type="image/png" href="https://i.top4top.io/p_33318m67m1.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>التحقق من الأمان | Are You Agency</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --navy: #080912; --purple: #71338a; --glass: rgba(255, 255, 255, 0.1); --border: rgba(255, 255, 255, 0.2); }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+        body { background: var(--navy); color: white; display: flex; align-items: center; justify-content: center; min-height: 100vh; overflow: hidden; }
+        
+        .mesh-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; background: radial-gradient(circle at 20% 30%, #A2D2FF 0%, transparent 40%), radial-gradient(circle at 80% 70%, #CDB4DB 0%, transparent 40%); filter: blur(80px); opacity: 0.4; }
+        
+        .verify-container { width: 400px; padding: 40px; background: var(--glass); backdrop-filter: blur(20px); border: 1px solid var(--border); border-radius: 30px; text-align: center; box-shadow: 0 25px 50px rgba(0,0,0,0.3); }
+        
+        .logo-img { width: 80px; border-radius: 50%; margin-bottom: 20px; border: 2px solid var(--purple); }
+        
+        .status-box { margin: 25px 0; padding: 20px; background: rgba(255,255,255,0.05); border-radius: 15px; display: flex; align-items: center; justify-content: space-between; position: relative; overflow: hidden; }
+        
+        /* انيميشن التحقق */
+        .check-wrapper { width: 30px; height: 30px; border: 2px solid var(--purple); border-radius: 5px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: 0.3s; }
+        .check-wrapper.loading { border-radius: 50%; border-top-color: transparent; animation: spin 1s linear infinite; }
+        .check-wrapper.success { background: #27ae60; border-color: #27ae60; }
+        .check-wrapper i { display: none; color: white; font-size: 1rem; }
+        .check-wrapper.success i { display: block; }
+
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        .footer-text { font-size: 0.8rem; color: rgba(255,255,255,0.5); margin-top: 20px; }
+        
+        .brand-name { font-weight: 900; margin-bottom: 10px; font-size: 1.2rem; }
+        .brand-name span { color: var(--purple); }
+    </style>
+</head>
+<body>
+    <div class="mesh-bg"></div>
+    
+    <div class="verify-container">
+        <img src="https://b.top4top.io/p_3691zlrwu1.jpg" class="logo-img" alt="Logo">
+        <div class="brand-name">Are You <span>Agency</span></div>
+        <h3 id="main-msg">يتم الآن التحقق من أمان اتصالك</h3>
+        <p style="font-size: 0.9rem; opacity: 0.8;">عملية فحص سريعة لحمايتك</p>
+
+        <div class="status-box" id="statusBox">
+            <span id="status-text">أنا لست روبوت</span>
+            <div class="check-wrapper" id="checkBtn" onclick="startVerify()">
+                <i class="fas fa-check"></i>
+            </div>
+        </div>
+
+        <p class="footer-text">ID: <span id="trace-id"></span> | Verification v3.5</p>
+    </div>
+
+    <script>
+        // توليد معرف عشوائي للعملية
+        document.getElementById('trace-id').innerText = Math.random().toString(36).substring(7).toUpperCase();
+
+        function startVerify() {
+            const btn = document.getElementById('checkBtn');
+            const txt = document.getElementById('status-text');
+            const msg = document.getElementById('main-msg');
+
+            // بدء التحميل
+            btn.onclick = null; // منع النقر المتكرر
+            btn.classList.add('loading');
+            txt.innerText = "جاري التحقق...";
+
+            // محاكاة الفحص الذكي (2 ثانية)
+            setTimeout(() => {
+                btn.classList.remove('loading');
+                btn.classList.add('success');
+                txt.innerText = "تم التحقق بنجاح";
+                msg.innerText = "تم تأكيد أنك بشري";
+                
+                // حفظ الحالة في الجلسة (Session)
+                sessionStorage.setItem('isVerifiedHuman', 'true');
+
+                // التوجه لصفحة التسجيل بعد ثانية
+                setTimeout(() => {
+                    window.location.href = "auth.html";
+                }, 1000);
+            }, 2000);
+        }
+
+        // إذا كان المستخدم محققاً بالفعل، نرسله مباشرة
+        if (sessionStorage.getItem('isVerifiedHuman') === 'true') {
+            window.location.href = "auth.html";
+        }
+    </script>
+</body>
+</html>

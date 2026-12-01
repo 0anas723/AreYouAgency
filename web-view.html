@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>الهوية الرقمية | Are You Agency</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Web CV - الهوية الرقمية المهنية">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <style>
+        :root {
+            --purple: #71338a;
+            --purple-light: #9b59b6;
+            --glass: rgba(255, 255, 255, 0.05);
+            --border: rgba(255, 255, 255, 0.1);
+            --bg-dark: #0a0b1a;
+            --gold: #d4af37;
+            --cyan: #00d4ff;
+            --green: #00ff88;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body, html { 
+            width: 100%; min-height: 100vh; 
+            font-family: 'Cairo', sans-serif; color: white; 
+            background: var(--bg-dark);
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        #bg-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; }
+
+        /* شريط التقدم عند التحميل */
+        .loader-bar {
+            position: fixed; top: 0; left: 0; width: 100%; height: 4px;
+            background: rgba(255,255,255,0.1); z-index: 9999;
+        }
+        .loader-progress {
+            height: 100%; background: linear-gradient(90deg, var(--purple), var(--cyan));
+            width: 0%; transition: width 0.3s;
+        }
+
+        .main-wrapper { 
+            max-width: 950px; margin: 50px auto; padding: 20px; 
+            position: relative; z-index: 1;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* البطاقة التعريفية العلوية */
+        .profile-hero {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: 30px;
+            padding: 50px 40px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profile-hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--purple), var(--cyan), var(--purple));
+        }
+
+        .p-img { 
+            width: 180px; height: 180px; 
+            border-radius: 50%; 
+            border: 5px solid var(--purple); 
+            padding: 5px; 
+            margin-bottom: 20px; 
+            object-fit: cover; 
+            background: #000;
+            box-shadow: 0 10px 30px rgba(113, 51, 138, 0.4);
+            transition: transform 0.3s;
+        }
+        .p-img:hover { transform: scale(1.05); }
+
+        .p-name { 
+            font-size: 2.8rem; 
+            font-weight: 900; 
+            margin: 0; 
+            letter-spacing: -1px;
+            background: linear-gradient(135deg, white, var(--purple-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .p-job { 
+            font-size: 1.5rem; 
+            color: var(--purple); 
+            font-weight: 700; 
+            margin: 10px 0; 
+        }
+        .p-info-bar { 
+            display: flex; 
+            justify-content: center; 
+            gap: 20px; 
+            flex-wrap: wrap; 
+            margin-top: 15px; 
+            opacity: 0.8; 
+        }
+        .p-info-bar span { 
+            font-size: 0.95rem; 
+            display: flex; 
+            align-items: center; 
+            gap: 5px;
+        }
+        .p-info-bar i { color: var(--gold); }
+
+        /* الأقسام */
+        .section-box {
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--border);
+            border-radius: 25px;
+            padding: 35px;
+            margin-bottom: 25px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .section-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .sec-header { 
+            font-size: 1.6rem; 
+            font-weight: 900; 
+            color: var(--purple); 
+            margin-bottom: 25px; 
+            display: flex; 
+            align-items: center; 
+            gap: 15px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 15px;
+        }
+        .sec-header i { font-size: 1.4rem; }
+
+        /* تنسيق الخبرات والتعليم - Timeline */
+        .timeline { position: relative; padding-right: 30px; }
+        .item-row { 
+            position: relative; 
+            padding-right: 30px; 
+            border-right: 2px solid var(--purple); 
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            transition: border-color 0.3s;
+        }
+        .item-row:last-child { margin-bottom: 0; border-right-color: transparent; }
+        .item-row:hover { border-right-color: var(--cyan); }
+        .item-row::before { 
+            content: ""; 
+            position: absolute; 
+            right: -9px; 
+            top: 0; 
+            width: 16px; 
+            height: 16px; 
+            background: var(--bg-dark); 
+            border: 3px solid var(--purple); 
+            border-radius: 50%;
+            transition: background 0.3s;
+        }
+        .item-row:hover::before { background: var(--purple); }
+        
+        .item-date { 
+            color: var(--gold); 
+            font-weight: 900; 
+            font-size: 0.9rem; 
+            margin-bottom: 5px; 
+            display: block; 
+        }
+        .item-title { 
+            font-size: 1.3rem; 
+            font-weight: 700; 
+            color: white; 
+            margin-bottom: 5px; 
+        }
+        .item-org { 
+            color: var(--purple); 
+            font-weight: bold; 
+            font-size: 1rem; 
+            display: block; 
+            margin-bottom: 10px; 
+        }
+        .item-desc { 
+            opacity: 0.7; 
+            line-height: 1.7; 
+            font-size: 0.95rem; 
+        }
+
+        /* المهارات */
+        .grid-tags { 
+            display: flex; 
+            flex-wrap: wrap; 
+            gap: 10px; 
+        }
+        .tag-card { 
+            background: rgba(113, 51, 138, 0.2); 
+            padding: 10px 20px; 
+            border-radius: 12px; 
+            border: 1px solid rgba(113, 51, 138, 0.3);
+            font-weight: 700; 
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            cursor: default;
+        }
+        .tag-card:hover {
+            background: rgba(113, 51, 138, 0.4);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(113, 51, 138, 0.3);
+        }
+
+        /* أزرار التواصل */
+        .social-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        .social-btn {
+            width: 50px; height: 50px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.3rem;
+            transition: all 0.3s;
+            text-decoration: none;
+            border: 1px solid var(--border);
+            background: var(--glass);
+        }
+        .social-btn:hover {
+            transform: scale(1.15) rotate(10deg);
+        }
+        .social-btn.wa { color: #25D366; border-color: #25D366; }
+        .social-btn.wa:hover { background: rgba(37, 211, 102, 0.2); }
+        .social-btn.li { color: #0077B5; border-color: #0077B5; }
+        .social-btn.li:hover { background: rgba(0, 119, 181, 0.2); }
+        .social-btn.email { color: var(--gold); border-color: var(--gold); }
+        .social-btn.email:hover { background: rgba(212, 175, 55, 0.2); }
+        .social-btn.web { color: var(--cyan); border-color: var(--cyan); }
+        .social-btn.web:hover { background: rgba(0, 212, 255, 0.2); }
+
+        /* التحكم السفلي */
+        .footer-nav {
+            position: fixed; 
+            bottom: 25px; 
+            left: 50%; 
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.8); 
+            border: 1px solid var(--purple);
+            padding: 12px 30px; 
+            border-radius: 100px; 
+            backdrop-filter: blur(15px);
+            display: flex; 
+            gap: 20px; 
+            z-index: 1000; 
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .nav-btn { 
+            color: white; 
+            font-size: 1.4rem; 
+            cursor: pointer; 
+            transition: 0.3s; 
+            text-decoration: none;
+            width: 44px; height: 44px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%;
+        }
+        .nav-btn:hover { 
+            color: var(--purple); 
+            transform: scale(1.15);
+            background: rgba(113, 51, 138, 0.2);
+        }
+
+        /* رسالة الخطأ */
+        .error-msg {
+            text-align: center;
+            padding: 60px 20px;
+        }
+        .error-msg i {
+            font-size: 4rem;
+            color: #e74c3c;
+            margin-bottom: 20px;
+        }
+        .error-msg h2 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        .error-msg p {
+            opacity: 0.7;
+        }
+
+        @media (max-width: 768px) {
+            .p-name { font-size: 2.1rem; }
+            .main-wrapper { padding: 10px; margin: 20px auto; }
+            .profile-hero { padding: 30px 20px; }
+            .p-img { width: 140px; height: 140px; }
+            .footer-nav { bottom: 15px; padding: 10px 20px; }
+        }
+
+        /* تأثيرات الثيمات المختلفة */
+        .theme-matrix { --purple: #00ff41; --purple-light: #00cc33; --gold: #ffee00; }
+        .theme-purple-night { --purple: #9b59b6; --purple-light: #e74c3c; --gold: #f39c12; }
+    </style>
+</head>
+<body>
+
+    <div class="loader-bar"><div class="loader-progress" id="loader"></div></div>
+    <canvas id="bg-canvas"></canvas>
+
+    <div class="main-wrapper" id="cv-content" style="display:none;">
+        <!-- سيتم تعبئة المحتوى ديناميكياً -->
+    </div>
+
+    <div class="main-wrapper" id="error-content" style="display:none;">
+        <div class="error-msg">
+            <i class="fas fa-exclamation-triangle"></i>
+            <h2>عذراً، لم يتم العثور على السيرة الذاتية</h2>
+            <p>قد يكون الرابط غير صحيح أو تم حذف الصفحة</p>
+            <a href="index.html" class="nav-btn" style="display:inline-flex; margin-top:20px; background:var(--purple); width:auto; padding:15px 30px; border-radius:15px;">
+                العودة للرئيسية
+            </a>
+        </div>
+    </div>
+
+    <div class="footer-nav" id="footer-nav" style="display:none;">
+        <a class="nav-btn" onclick="window.print()" title="طباعة / حفظ PDF"><i class="fas fa-print"></i></a>
+        <a class="nav-btn" onclick="copyURL()" title="نسخ الرابط"><i class="fas fa-link"></i></a>
+        <a id="wa-btn" class="nav-btn wa" target="_blank" title="واتساب"><i class="fab fa-whatsapp"></i></a>
+        <a id="li-btn" class="nav-btn li" target="_blank" style="display:none;" title="لينكدإن"><i class="fab fa-linkedin"></i></a>
+        <a id="email-btn" class="nav-btn email" href="#" title="إيميل"><i class="fas fa-envelope"></i></a>
+        <a id="web-btn" class="nav-btn web" target="_blank" style="display:none;" title="موقع شخصي"><i class="fas fa-globe"></i></a>
+    </div>
+
+    <script>
+        // === متغيرات النظام ===
+        let scene, camera, renderer, animationId;
+        let currentTheme = 'stars';
+
+        // === تهيئة الخلفية ===
+        function initBackground(type) {
+            currentTheme = type || 'stars';
+            
+            const canvas = document.getElementById('bg-canvas');
+            scene = new THREE.Scene();
+            camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(window.devicePixelRatio);
+
+            if (currentTheme === 'stars') {
+                createStarsBackground();
+            } else if (currentTheme === 'matrix') {
+                createMatrixBackground();
+            } else if (currentTheme === 'purple-night') {
+                createPurpleNightBackground();
+            }
+
+            camera.position.z = 5;
+            animate();
+        }
+
+        function createStarsBackground() {
+            const starGeo = new THREE.BufferGeometry();
+            const starCount = 6000;
+            const positions = new Float32Array(starCount * 3);
+            const colors = new Float32Array(starCount * 3);
+
+            for (let i = 0; i < starCount; i++) {
+                positions[i * 3] = (Math.random() - 0.5) * 15;
+                positions[i * 3 + 1] = (Math.random() - 0.5) * 15;
+                positions[i * 3 + 2] = (Math.random() - 0.5) * 15;
+
+                colors[i * 3] = 0.4 + Math.random() * 0.6;
+                colors[i * 3 + 1] = 0.2 + Math.random() * 0.4;
+                colors[i * 3 + 2] = 0.7 + Math.random() * 0.3;
+            }
+
+            starGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+            starGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+            const starMat = new THREE.PointsMaterial({
+                size: 0.015,
+                vertexColors: true,
+                transparent: true,
+                opacity: 0.8
+            });
+
+            const stars = new THREE.Points(starGeo, starMat);
+            scene.add(stars);
+
+            animate3D = () => {
+                stars.rotation.y += 0.0003;
+                stars.rotation.x += 0.0001;
+                renderer.render(scene, camera);
+                animationId = requestAnimationFrame(animate3D);
+            };
+        }
+
+        function createMatrixBackground() {
+            document.body.classList.add('theme-matrix');
+            const particleCount = 2000;
+            const geometry = new THREE.BufferGeometry();
+            const positions = new Float32Array(particleCount * 3);
+            const speeds = [];
+
+            for (let i = 0; i < particleCount; i++) {
+                positions[i * 3] = (Math.random() - 0.5) * 20;
+                positions[i * 3 + 1] = (Math.random() - 0.5) * 20;
+                positions[i * 3 + 2] = (Math.random() - 0.5) * 10;
+                speeds.push(0.01 + Math.random() * 0.03);
+            }
+
+            geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+
+            const material = new THREE.PointsMaterial({
+                color: 0x00ff41,
+                size: 0.03,
+                transparent: true,
+                opacity: 0.6
+            });
+
+            const particles = new THREE.Points(geometry, material);
+            scene.add(particles);
+
+            animate3D = () => {
+                const positions = particles.geometry.attributes.position.array;
+                for (let i = 0; i < particleCount; i++) {
+                    positions[i * 3 + 1] -= speeds[i];
+                    if (positions[i * 3 + 1] < -10) {
+                        positions[i * 3 + 1] = 10;
+                    }
+                }
+                particles.geometry.attributes.position.needsUpdate = true;
+                renderer.render(scene, camera);
+                animationId = requestAnimationFrame(animate3D);
+            };
+        }
+
+        function createPurpleNightBackground() {
+            document.body.classList.add('theme-purple-night');
+            const geometry = new THREE.BufferGeometry();
+            const count = 3000;
+            const positions = new Float32Array(count * 3);
+            const colors = new Float32Array(count * 3);
+
+            for (let i = 0; i < count; i++) {
+                positions[i * 3] = (Math.random() - 0.5) * 20;
+                positions[i * 3 + 1] = (Math.random() - 0.5) * 20;
+                positions[i * 3 + 2] = (Math.random() - 0.5) * 15;
+
+                const colorChoice = Math.random();
+                if (colorChoice < 0.33) {
+                    colors[i * 3] = 0.6; colors[i * 3 + 1] = 0.2; colors[i * 3 + 2] = 0.8;
+                } else if (colorChoice < 0.66) {
+                    colors[i * 3] = 0.9; colors[i * 3 + 1] = 0.3; colors[i * 3 + 2] = 0.2;
+                } else {
+                    colors[i * 3] = 0.2; colors[i * 3 + 1] = 0.8; colors[i * 3 + 2] = 1;
+                }
+            }
+
+            geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+            geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+            const material = new THREE.PointsMaterial({
+                size: 0.02,
+                vertexColors: true,
+                transparent: true,
+                opacity: 0.7,
+                blending: THREE.AdditiveBlending
+            });
+
+            const particles = new THREE.Points(geometry, material);
+            scene.add(particles);
+
+            animate3D = () => {
+                particles.rotation.y += 0.0005;
+                particles.rotation.z += 0.0002;
+                renderer.render(scene, camera);
+                animationId = requestAnimationFrame(animate3D);
+            };
+        }
+
+        function animate() {
+            if (animate3D) animate3D();
+        }
+
+        let animate3D;
+
+        // === عرض السيرة الذاتية ===
+        function renderCV(data) {
+            const details = data.details || data;
+            const cvContent = document.getElementById('cv-content');
+            
+            // صورة المستخدم
+            const imgHTML = details.image 
+                ? `<img src="${details.image}" class="p-img" id="user-img" alt="${details.name}">`
+                : `<div class="p-img" style="display:flex;align-items:center;justify-content:center;font-size:4rem;background:var(--purple);">${details.name.charAt(0)}</div>`;
+
+            // معلومات التواصل
+            let contactHTML = '';
+            if(details.location) contactHTML += `<span><i class="fas fa-map-marker-alt"></i> ${details.location}</span>`;
+            if(details.email) contactHTML += `<span><i class="fas fa-envelope"></i> ${details.email}</span>`;
+            if(details.phone) contactHTML += `<span><i class="fas fa-phone"></i> ${details.phone}</span>`;
+
+            // الخبرات
+            let experienceHTML = '';
+            if(data.experience && data.experience.length > 0) {
+                experienceHTML = `
+                    <div class="section-box" id="sec-experience">
+                        <div class="sec-header"><i class="fas fa-briefcase"></i> الخبرات العملية</div>
+                        <div class="timeline" id="experience-list">
+                            ${data.experience.map(exp => `
+                                <div class="item-row">
+                                    <span class="item-date">${exp.start || ''} - ${exp.end || 'الآن'}</span>
+                                    <div class="item-title">${exp.title || ''}</div>
+                                    <span class="item-org">${exp.company || ''}</span>
+                                    <p class="item-desc">${exp.desc || ''}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            // التعليم
+            let educationHTML = '';
+            if(data.education && data.education.length > 0) {
+                educationHTML = `
+                    <div class="section-box" id="sec-education">
+                        <div class="sec-header"><i class="fas fa-graduation-cap"></i> التعليم</div>
+                        <div class="timeline" id="education-list">
+                            ${data.education.map(edu => `
+                                <div class="item-row">
+                                    <span class="item-date">${edu.year || ''}</span>
+                                    <div class="item-title">${edu.degree || ''}</div>
+                                    <span class="item-org">${edu.school || ''}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            // المهارات
+            let skillsHTML = '';
+            if(details.skills) {
+                const skillsArray = details.skills.split(',').map(s => s.trim()).filter(s => s);
+                skillsHTML = `
+                    <div class="section-box" id="sec-skills">
+                        <div class="sec-header"><i class="fas fa-star"></i> المهارات</div>
+                        <div class="grid-tags">
+                            ${skillsArray.map(s => `<div class="tag-card">${s}</div>`).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            // اللغات
+            let languagesHTML = '';
+            if(details.languages) {
+                const langsArray = details.languages.split(',').map(l => l.trim()).filter(l => l);
+                languagesHTML = `
+                    <div class="section-box" id="sec-languages">
+                        <div class="sec-header"><i class="fas fa-language"></i> اللغات</div>
+                        <div class="grid-tags">
+                            ${langsArray.map(l => `<div class="tag-card">${l}</div>`).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            // أزرار التواصل الاجتماعي
+            let socialBtnsHTML = '';
+            if(details.linkedin) {
+                socialBtnsHTML += `<a href="${details.linkedin}" target="_blank" class="social-btn li"><i class="fab fa-linkedin-in"></i></a>`;
+                document.getElementById('li-btn').style.display = 'flex';
+                document.getElementById('li-btn').href = details.linkedin;
+            }
+            if(details.website) {
+                socialBtnsHTML += `<a href="${details.website}" target="_blank" class="social-btn web"><i class="fas fa-external-link-alt"></i></a>`;
+                document.getElementById('web-btn').style.display = 'flex';
+                document.getElementById('web-btn').href = details.website;
+            }
+            if(details.email) {
+                document.getElementById('email-btn').href = `mailto:${details.email}`;
+            }
+            if(details.whatsapp) {
+                document.getElementById('wa-btn').href = `https://wa.me/${details.whatsapp.replace(/[^0-9+]/g, '')}`;
+            }
+
+            // بناء الصفحة
+            cvContent.innerHTML = `
+                <div class="profile-hero" id="target-header">
+                    ${imgHTML}
+                    <h1 class="p-name" id="user-name">${details.name || 'غير معروف'}</h1>
+                    <p class="p-job" id="user-job">${details.job || ''}</p>
+                    <div class="p-info-bar" id="user-contact">${contactHTML}</div>
+                    ${socialBtnsHTML ? `<div class="social-buttons">${socialBtnsHTML}</div>` : ''}
+                </div>
+
+                ${details.bio ? `
+                    <div class="section-box" id="sec-bio">
+                        <div class="sec-header"><i class="fas fa-user"></i> نبذة تعريفية</div>
+                        <p id="bio-content" style="line-height: 2; opacity: 0.9; font-size: 1.1rem; white-space: pre-line;">${details.bio}</p>
+                    </div>
+                ` : ''}
+
+                ${experienceHTML}
+                ${educationHTML}
+
+                ${skillsHTML || languagesHTML ? `
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+                        ${skillsHTML}
+                        ${languagesHTML}
+                    </div>
+                ` : ''}
+            `;
+
+            // إظهار المحتوى
+            cvContent.style.display = 'block';
+            document.getElementById('footer-nav').style.display = 'flex';
+        }
+
+        // === نسخ الرابط ===
+        function copyURL() {
+            navigator.clipboard.writeText(window.location.href).then(() => {
+                alert("تم نسخ رابط موقعك! 🚀\n" + window.location.href);
+            }).catch(() => {
+                prompt("انسخ الرابط يدوياً:", window.location.href);
+            });
+        }
+
+        // === التحميل ===
+        function updateLoader(progress) {
+            document.getElementById('loader').style.width = progress + '%';
+        }
+
+        // === نظام التوجيه الديناميكي ===
+        function parseURLPath() {
+            // دعم أنماط URL المختلفة:
+            // 1. web-view.html?user=username (query param)
+            // 2. web-view.html#/username (hash routing)
+            // 3. web-view.html?id=123 (legacy id param)
+            
+            const path = window.location.pathname;
+            const search = window.location.search;
+            const hash = window.location.hash;
+            const urlParams = new URLSearchParams(search);
+            
+            // Check query params first
+            const userParam = urlParams.get('user');
+            const idParam = urlParams.get('id');
+            const nameParam = urlParams.get('name');
+            
+            if (userParam) {
+                return { type: 'username', value: userParam };
+            }
+            if (idParam) {
+                return { type: 'id', value: idParam };
+            }
+            
+            // Check hash routing (e.g., #/ahmed-mohammed)
+            if (hash && hash.startsWith('#/')) {
+                const username = hash.substring(2).replace('/', '');
+                if (username) {
+                    return { type: 'username', value: username };
+                }
+            }
+            
+            // Check if path contains username (for static hosting with redirects)
+            const pathMatch = path.match(/\/([^\/]+)$/);
+            if (pathMatch && !path.includes('web-view.html')) {
+                return { type: 'username', value: pathMatch[1] };
+            }
+            
+            return null;
+        }
+
+        // === البحث عن مستخدم في البيانات المحلية ===
+        function findUserByUsername(username) {
+            // البحث في localStorage عن السير الذاتية المحفوظة
+            const storedCVs = JSON.parse(localStorage.getItem('agency_web_cvs') || '[]');
+            
+            for (const cv of storedCVs) {
+                const cvUsername = cv.name ? cv.name.replace(/\s+/g, '-').toLowerCase().substring(0, 20) : '';
+                if (cvUsername === username || cv.name === username) {
+                    return cv;
+                }
+            }
+            
+            // البحث في البيانات الحالية
+            const currentData = JSON.parse(localStorage.getItem('currentWebData'));
+            if (currentData) {
+                const currentUsername = currentData.name ? currentData.name.replace(/\s+/g, '-').toLowerCase().substring(0, 20) : '';
+                if (currentUsername === username || currentData.name === username) {
+                    return currentData;
+                }
+            }
+            
+            // Demo users for testing
+            const demoUsers = {
+                'أحمد-محمد': { name: 'أحمد محمد', job: 'مطور ويب', location: 'عمان، الأردن', skills: 'JavaScript, React, Node.js', bio: 'مطور ويب متخصص في بناء التطبيقات التفاعلية.', theme: 'stars' },
+                'فاطمة-علي': { name: 'فاطمة علي', job: 'مصممة جرافيك', location: 'دبي، الإمارات', skills: 'Photoshop, Illustrator, Figma', bio: 'مصممة جرافيك شغوفة بالإبداع البصري.', theme: 'purple-night' },
+                'خالد-حسن': { name: 'خالد حسن', job: 'مدير تسويق', location: 'الرياض، السعودية', skills: 'SEO, SEM, Social Media', bio: 'خبير تسويق رقمي بخبرة 10 سنوات.', theme: 'matrix' }
+            };
+            
+            return demoUsers[username] || null;
+        }
+
+        // === التهيئة الرئيسية ===
+        window.addEventListener('load', async () => {
+            updateLoader(30);
+
+            try {
+                let displayData = null;
+                const routeInfo = parseURLPath();
+                
+                // أولاً: التحقق من localStorage (للمعاينة الفورية)
+                const localData = JSON.parse(localStorage.getItem('currentWebData'));
+                
+                if (routeInfo) {
+                    // هناك توجيه ديناميكي - البحث عن المستخدم
+                    if (routeInfo.type === 'username') {
+                        displayData = findUserByUsername(routeInfo.value);
+                        if (displayData) {
+                            currentTheme = displayData.theme || displayData.bg_type || 'stars';
+                        }
+                    } else if (routeInfo.type === 'id' && typeof db !== 'undefined') {
+                        // البحث في Firebase
+                        const doc = await db.collection("web_cvs").doc(routeInfo.id).get();
+                        if (doc.exists) {
+                            displayData = doc.data();
+                            currentTheme = displayData.theme || displayData.bg_type || 'stars';
+                        }
+                    }
+                    
+                    // إذا لم نجد البيانات، تحقق من localData كمعاينة
+                    if (!displayData && localData) {
+                        displayData = localData;
+                        currentTheme = localData.theme || 'stars';
+                    }
+                } else if (localData) {
+                    // لا يوجد توجيه - عرض البيانات المحلية (معاينة)
+                    displayData = localData;
+                    currentTheme = localData.theme || 'stars';
+                } else {
+                    // التحقق من التخزين المحلي القديم
+                    const oldData = JSON.parse(localStorage.getItem('temp_web_cv'));
+                    if (oldData) {
+                        displayData = oldData;
+                        currentTheme = oldData.bg_type || 'stars';
+                    }
+                }
+
+                updateLoader(70);
+
+                if (displayData) {
+                    // تهيئة الخلفية
+                    initBackground(currentTheme);
+                    
+                    // عرض السيرة الذاتية
+                    renderCV(displayData);
+                    
+                    // تحديث عنوان الصفحة
+                    const displayName = displayData.details?.name || displayData.name || 'Web CV';
+                    document.title = `${displayName} | Are You Agency`;
+                    
+                    // إضافة meta tags للـ SEO
+                    updateSEOMeta(displayData);
+                    
+                    updateLoader(100);
+                    setTimeout(() => {
+                        document.querySelector('.loader-bar').style.display = 'none';
+                    }, 500);
+                } else {
+                    // عرض رسالة خطأ
+                    document.getElementById('error-content').style.display = 'block';
+                    updateLoader(100);
+                }
+            } catch (error) {
+                console.error('Error loading Web CV:', error);
+                document.getElementById('error-content').style.display = 'block';
+                updateLoader(100);
+            }
+        });
+
+        // === تحديث SEO Meta Tags ===
+        function updateSEOMeta(data) {
+            const name = data.details?.name || data.name || 'Web CV';
+            const job = data.details?.job || data.job || '';
+            const bio = data.details?.bio || data.bio || '';
+            
+            // Update meta description
+            let metaDesc = document.querySelector('meta[name="description"]');
+            if (!metaDesc) {
+                metaDesc = document.createElement('meta');
+                metaDesc.name = 'description';
+                document.head.appendChild(metaDesc);
+            }
+            metaDesc.content = `${name} - ${job}. ${bio.substring(0, 150)}...`;
+            
+            // Update Open Graph tags
+            let ogTitle = document.querySelector('meta[property="og:title"]');
+            if (!ogTitle) {
+                ogTitle = document.createElement('meta');
+                ogTitle.property = 'og:title';
+                document.head.appendChild(ogTitle);
+            }
+            ogTitle.content = `${name} | Are You Agency`;
+            
+            let ogDesc = document.querySelector('meta[property="og:description"]');
+            if (!ogDesc) {
+                ogDesc = document.createElement('meta');
+                ogDesc.property = 'og:description';
+                document.head.appendChild(ogDesc);
+            }
+            ogDesc.content = bio.substring(0, 200);
+        }
+
+        // === إعادة ضبط الحجم ===
+        window.onresize = () => {
+            if (camera && renderer) {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            }
+        };
+
+        // === إيقاف الأنيميشن عند إخفاء الصفحة ===
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden && animationId) {
+                cancelAnimationFrame(animationId);
+            } else if (!document.hidden) {
+                animate();
+            }
+        });
+    </script>
+</body>
+</html>

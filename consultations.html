@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head> 
+       
+    <title>AreYouAgency | الاستشارات</title>
+    <link rel="icon" type="image/png" href="https://i.top4top.io/p_33318m67m1.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --navy: #080912; --purple: #71338a; --glass: rgba(255, 255, 255, 0.15); --border: rgba(255, 255, 255, 0.3); --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Cairo', sans-serif; color: var(--navy); overflow-x: hidden; background: #fff; }
+        .mesh-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -2; background: radial-gradient(circle at 20% 30%, #A2D2FF 0%, transparent 40%), radial-gradient(circle at 80% 70%, #CDB4DB 0%, transparent 40%); filter: blur(60px); opacity: 0.6; }
+        .glass { background: var(--glass); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); border: 1px solid var(--border); box-shadow: 0 8px 32px rgba(113, 51, 138, 0.1); }
+        .main-header { position: fixed; top: 0; width: 100%; z-index: 1000; padding: 10px 20px; }
+        nav { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+        .logo-container { display: flex; align-items: center; gap: 15px; text-decoration: none; }
+        .logo-img { height: 60px; border-radius: 50%; }
+        .brand-name { display: flex; font-weight: 900; font-size: 1.5rem; direction: ltr !important; }
+        .nav-right { display: flex; align-items: center; gap: 20px; }
+        .hamburger { cursor: pointer; width: 30px; display: flex; flex-direction: column; gap: 5px; }
+        .hamburger span { width: 100%; height: 3px; background: var(--purple); border-radius: 2px; }
+        .side-menu { position: fixed; top: 0; right: -100%; width: 300px; height: 100%; z-index: 999; transition: var(--transition); padding: 100px 30px; }
+        .side-menu.active { right: 0; }
+        .menu-list { list-style: none; }
+        .menu-list a { text-decoration: none; color: var(--navy); font-weight: bold; display: flex; align-items: center; gap: 12px; font-size: 1.1rem; padding: 10px; border-radius: 10px; transition: 0.3s; }
+        .menu-list a:hover { background: rgba(113, 51, 138, 0.1); color: var(--purple); }
+        .page-container { padding: 120px 20px 60px; max-width: 1100px; margin: 0 auto; min-height: 80vh; }
+        .tabs-header { display: flex; justify-content: center; gap: 15px; margin-bottom: 40px; }
+        .tab-btn { padding: 12px 30px; border-radius: 30px; border: 1.5px solid var(--purple); background: transparent; color: var(--purple); cursor: pointer; font-weight: bold; transition: 0.3s; }
+        .tab-btn.active { background: var(--purple); color: white; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: fadeIn 0.5s ease; }
+        .form-wizard { padding: 40px; border-radius: 30px; text-align: center; }
+        .progress-bar { height: 8px; width: 0%; background: var(--purple); transition: 0.5s ease; border-radius: 10px; margin-bottom: 30px; }
+        .step { display: none; }
+        .step.active { display: block; }
+        .options-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; margin-top: 20px; }
+        .option-card { padding: 30px 15px; background: rgba(255,255,255,0.4); border-radius: 20px; cursor: pointer; border: 2px solid transparent; transition: 0.3s; font-weight: bold; }
+        .option-card:hover, .option-card.selected { border-color: var(--purple); transform: translateY(-5px); background: white; }
+        input[type="text"], input[type="date"], input[type="tel"], textarea { width: 100%; padding: 15px; border-radius: 12px; border: 1px solid #ddd; margin-top: 10px; font-family: inherit; outline: none; }
+        input:focus, textarea:focus { border-color: var(--purple); }
+        .nav-btns { margin-top: 30px; display: flex; justify-content: center; gap: 15px; }
+        .btn-next, .btn-confirm { background: var(--purple); color: white; border: none; padding: 12px 40px; border-radius: 12px; cursor: pointer; font-weight: bold; }
+        .btn-back { background: transparent; color: #666; border: none; cursor: pointer; text-decoration: underline; }
+        .consultations-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .c-card { padding: 30px; border-radius: 25px; position: relative; border: 1px solid var(--border); transition: 0.3s; }
+        .c-badge { position: absolute; top: 15px; left: 15px; padding: 5px 12px; border-radius: 10px; font-size: 0.8rem; font-weight: bold; color: white; }
+        .badge-pending { background: #f39c12; }
+        .badge-confirmed { background: var(--purple); }
+        .badge-finished { background: #27ae60; }
+        
+        /* شاشة المراجعة والسعر */
+        .review-box { text-align: right; background: rgba(255,255,255,0.6); padding: 25px; border-radius: 15px; margin-top: 20px; border: 1px solid var(--purple); }
+        .review-item { margin-bottom: 12px; border-bottom: 1px solid #eee; padding-bottom: 8px; }
+        .price-display { font-size: 3.5rem; color: var(--purple); font-weight: 900; margin: 20px 0; }
+        .hidden { display: none; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+		/* --- نظام جرس التنبيهات --- */
+        .notification-wrapper { position: relative; display: flex; align-items: center; }
+        .notification-bell { color: var(--navy); font-size: 1.4rem; cursor: pointer; position: relative; margin-left: 20px; transition: 0.3s; }
+        .notification-bell:hover { color: var(--purple); transform: scale(1.1); }
+        html[lang="en"] .notification-bell { margin-left: 0; margin-right: 20px; }
+
+        .notification-badge { position: absolute; top: -5px; right: -8px; background: #e74c3c; color: white; font-size: 0.65rem; padding: 2px 6px; border-radius: 50%; font-weight: 900; box-shadow: 0 2px 5px rgba(0,0,0,0.2); display: flex; align-items: center; justify-content: center; animation: pulse 2s infinite; }
+        @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(231, 76, 60, 0.7); } 70% { box-shadow: 0 0 0 10px rgba(231, 76, 60, 0); } 100% { box-shadow: 0 0 0 0 rgba(231, 76, 60, 0); } }
+
+        .notification-dropdown { position: absolute; top: 50px; left: -10px; width: 320px; background: rgba(255,255,255,0.95); backdrop-filter: blur(20px); border-radius: 15px; box-shadow: 0 15px 40px rgba(0,0,0,0.2); border: 1px solid var(--border); display: none; flex-direction: column; overflow: hidden; z-index: 3000; }
+        .notification-dropdown.active { display: flex; animation: fadeInDown 0.3s ease; }
+        @keyframes fadeInDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .notif-header { padding: 15px; background: var(--purple); color: white; font-weight: bold; display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem; }
+        .notif-header i { cursor: pointer; opacity: 0.8; transition: 0.3s; }
+        .notif-header i:hover { opacity: 1; transform: scale(1.1); }
+
+        .notif-list { max-height: 350px; overflow-y: auto; text-align: right; }
+        .notif-item { padding: 15px; border-bottom: 1px solid #eee; cursor: pointer; transition: 0.3s; display: flex; flex-direction: column; gap: 5px; }
+        html[lang="en"] .notif-item { text-align: left; }
+        .notif-item:hover { background: rgba(113, 51, 138, 0.05); }
+        .notif-item.unread { background: rgba(113, 51, 138, 0.1); border-right: 4px solid var(--purple); }
+        html[lang="en"] .notif-item.unread { border-right: none; border-left: 4px solid var(--purple); }
+
+        .notif-title { font-weight: 900; font-size: 0.9rem; color: var(--navy); }
+        .notif-desc { font-size: 0.8rem; color: #555; line-height: 1.4; }
+        .notif-time { font-size: 0.7rem; color: #999; }
+    </style>
+	
+</head>
+<body>
+    <div class="mesh-bg"></div>
+    <header class="main-header glass">
+        <nav>
+            <a href="index.html" class="logo-container">
+                <img src="https://b.top4top.io/p_3691zlrwu1.jpg" alt="Logo" class="logo-img">
+                <div class="brand-name"><span style="color:var(--navy)">Are You</span>&nbsp;<span style="color:var(--purple)">Agency</span></div>
+            </a>
+           <div class="nav-right">
+    <!-- جرس التنبيهات الجديد -->
+    <div class="notification-wrapper">
+        <div class="notification-bell" onclick="toggleNotifications()">
+            <i class="fas fa-bell"></i>
+            <span class="notification-badge" id="notifBadge" style="display:none;">0</span>
+        </div>
+        <div class="notification-dropdown" id="notifDropdown">
+            <div class="notif-header">
+                <span><i class="fas fa-bell"></i> الإشعارات</span>
+                <i class="fas fa-check-double" onclick="markAllAsRead()" title="تحديد الكل كمقروء"></i>
+            </div>
+            <div class="notif-list" id="notifList"></div>
+        </div>
+    </div>
+
+    <!-- اسم المستخدم -->
+    <a href="profile.html" style="text-decoration:none; display:flex; align-items:center;">
+        <span id="userDisplayName" style="font-weight: 900; color: var(--purple); margin-left: 15px; font-size: 0.9rem; cursor:pointer;"></span>
+    </a>
+    
+    <!-- زر الهامبرغر -->
+    <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+</div>
+        </nav>
+    </header>
+
+   <aside class="side-menu glass" id="sideMenu">
+    <ul class="menu-list">
+        <li><a href="index.html"><i class="fas fa-home"></i> الرئيسية</a></li>
+        <li><a href="academy.html"><i class="fas fa-graduation-cap"></i> الأكاديمية</a></li>
+        <li><a href="cv-builder.html"><i class="fas fa-file-invoice"></i> سيفيي</a></li>
+        <li><a href="consultations.html"><i class="fas fa-handshake"></i> استشاراتي</a></li>
+        <li><a href="profile.html"><i class="fas fa-user"></i> حسابي</a></li>
+        
+        <!-- زر تغيير اللغة الجديد في المنيو -->
+        <li><a href="#" onclick="toggleLanguage(); return false;"><i class="fas fa-globe"></i> <span id="langBtnText">English</span></a></li>
+        
+        <li class="logout-item"><a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> تسجيل الخروج</a></li>
+    </ul>
+</aside>
+
+    <main class="page-container">
+        <div class="tabs-header">
+            <button class="tab-btn active" id="tabBooking" onclick="switchTab('new-booking')">حجز استشارة جديدة</button>
+            <button class="tab-btn" id="tabList" onclick="switchTab('my-consultations'); loadMyConsultations();">استشاراتي</button>
+        </div>
+
+        <!-- نظام الحجز (Wizard) -->
+        <section id="new-booking" class="tab-content active">
+            <div class="form-wizard glass">
+                <div class="progress-bar" id="progressBar"></div>
+                
+                <div id="bookingSteps">
+                    <!-- قم بتعديل هذا الجزء فقط داخل ملف consultations.html في الخطوة رقم 1 -->
+<!-- في ملف consultations.html -->
+<div class="step active" id="step1">
+    <h2>اختر نوع الجلسة</h2>
+    <div class="options-grid">
+        <!-- الخيار الأول -->
+        <div class="option-card" onclick="selectOption('type', 'الكفاءة القيادية', 2)">
+            <h3 style="color:var(--purple)">الكفاءة القيادية</h3>
+            <p style="font-size:0.8rem; margin-top:10px; opacity:0.8;">تطوير الأداء الشخصي، إدارة الذهنية القيادية، وتحويل التحديات إلى فرص</p>
+        </div>
+
+        <!-- الخيار الثاني -->
+        <div class="option-card" onclick="selectOption('type', 'التمركز المهني الاستراتيجي / CV', 2)">
+            <h3 style="color:var(--purple)">التمركز المهني الاستراتيجي / CV</h3>
+            <p style="font-size:0.8rem; margin-top:10px; opacity:0.8;">هندسة الحضور المهني وإعادة صياغة الهوية الذاتية بما يضمن اقتناص الفرص</p>
+        </div>
+
+        <!-- الخيار الثالث -->
+        <div class="option-card" onclick="selectOption('type', 'السيادة التسويقية والبيعية', 2)">
+            <h3 style="color:var(--purple)">السيادة التسويقية والبيعية</h3>
+            <p style="font-size:0.8rem; margin-top:10px; opacity:0.8;">حوّل حضورك إلى نفوذ، ومشاهداتك إلى صفقات</p>
+        </div>
+    </div>
+</div>
+
+                    <!-- خطوة 2: المدة -->
+                    <div class="step" id="step2">
+                        <h2>اختر مدة الجلسة</h2>
+                        <div class="options-grid">
+                            <div class="option-card" onclick="selectOption('duration', '30 دقيقة', 3)">30 دقيقة</div>
+                            <div class="option-card" onclick="selectOption('duration', '60 دقيقة', 3)">60 دقيقة</div>
+                            <div class="option-card" onclick="selectOption('duration', '90 دقيقة', 3)">90 دقيقة</div>
+                        </div>
+                        <div class="nav-btns"><button class="btn-back" onclick="goToStep(1)">رجوع</button></div>
+                    </div>
+
+                    <!-- خطوة 3: الطريقة -->
+                    <div class="step" id="step3">
+                        <h2>طريقة التواصل المفضلة</h2>
+                        <div class="options-grid">
+                            <div class="option-card" onclick="selectOption('method', 'أونلاين', 4)">أونلاين (Zoom / Google Meet)</div>
+                            <div class="option-card" onclick="selectOption('method', 'وجاهي', 4)">وجهاً لوجه (موقعنا)</div>
+                        </div>
+                        <div class="nav-btns"><button class="btn-back" onclick="goToStep(2)">رجوع</button></div>
+                    </div>
+
+                    <!-- خطوة 4: البيانات الشخصية -->
+                    <div class="step" id="step4">
+                        <h2>أكمل بياناتك الشخصية</h2>
+                        <input type="text" id="fullName" placeholder="الاسم الثلاثي">
+                        <input type="tel" id="phone" placeholder="رقم الهاتف مع رمز الدولة (مثال: +962...)">
+                        <label style="display:block; margin-top:10px; text-align:right;">تاريخ الميلاد:</label>
+                        <input type="date" id="dob">
+                        <div class="nav-btns">
+                            <button class="btn-back" onclick="goToStep(3)">رجوع</button>
+                            <button class="btn-next" onclick="validateStep4()">التالي</button>
+                        </div>
+                    </div>
+
+                    <!-- خطوة 5: المشكلة والتفاصيل -->
+                    <div class="step" id="step5">
+                        <h2>تفاصيل التحدي الذي تواجهه</h2>
+                        <textarea id="challenge" placeholder="ما هي المشكلة أو التحدي الحالي؟"></textarea>
+                        <textarea id="details" placeholder="أي معلومات تفصيلية لبناء فكرة عن المشكلة للمستشار..."></textarea>
+                        <div style="margin-top:20px; border: 2px dashed var(--purple); padding: 20px; border-radius: 15px;">
+                            <p>رفع ملفات داعمة (صورة، PDF..)</p>
+                            <input type="file" id="consultFile" style="margin-top:10px;">
+                        </div>
+                        <div class="nav-btns">
+                            <button class="btn-back" onclick="goToStep(4)">رجوع</button>
+                            <button class="btn-next" onclick="prepareReview()">مراجعة البيانات</button>
+                        </div>
+                    </div>
+
+                    <!-- خطوة 6: مراجعة البيانات (طلبك) -->
+                    <div class="step" id="step6">
+                        <h2>مراجعة طلبك قبل التأكيد</h2>
+                        <div class="review-box" id="reviewSummaryBox"></div>
+                        <div class="nav-btns">
+                            <button class="btn-back" onclick="goToStep(5)">تعديل البيانات</button>
+                            <button class="btn-next" style="background:#27ae60" onclick="showFinalPrice()">تأكيد ومتابعة للسعر</button>
+                        </div>
+                    </div>
+
+                    <!-- خطوة 7: السعر النهائي -->
+                    <div class="step" id="step7">
+                        <h2>التكلفة الإجمالية للحجز</h2>
+                        <p>بناءً على مدة الجلسة (<span id="durFinalText"></span>):</p>
+                        <div class="price-display" id="finalPriceValue">0.00 JOD</div>
+                        <label style="display:block; margin:20px 0;"><input type="checkbox" id="agreeCheckbox"> أقر بصحة البيانات والالتزام بموعد الجلسة</label>
+                        <div class="nav-btns">
+                            <button class="btn-back" onclick="goToStep(6)">رجوع</button>
+                            <button class="btn-confirm" onclick="submitFinalConsultation()">تأكيد الحجز النهائي</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="successScreen" class="hidden">
+                    <i class="fas fa-check-circle" style="font-size:5rem; color:#27ae60;"></i>
+                    <h2 style="margin-top:20px;">تم إرسال طلبك بنجاح!</h2>
+                    <p>فريق Are You Agency سيتواصل معك قريباً لتأكيد الموعد.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- قائمة استشاراتي -->
+        <section id="my-consultations" class="tab-content">
+            <div id="emptyMsg" class="hidden" style="text-align:center; padding:50px; color:#999;">لم تقم بحجز أي استشارة حتى الآن.</div>
+            <div class="consultations-grid" id="userConsultGrid"></div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        let currentOrder = { type: '', duration: '', method: '' };
+        
+        function selectOption(key, val, next) {
+            currentOrder[key] = val;
+            goToStep(next);
+        }
+
+        function goToStep(s) {
+            document.querySelectorAll('.step').forEach(step => step.classList.remove('active'));
+            document.getElementById('step' + s).classList.add('active');
+            document.getElementById('progressBar').style.width = ((s-1)/6 * 100) + '%';
+        }
+
+        function validateStep4() {
+            if(!document.getElementById('fullName').value || !document.getElementById('phone').value) return alert("يرجى تعبئة الاسم والهاتف");
+            goToStep(5);
+        }
+
+        function prepareReview() {
+            const summary = document.getElementById('reviewSummaryBox');
+            summary.innerHTML = `
+                <div class="review-item"><strong>الاسم:</strong> ${document.getElementById('fullName').value}</div>
+                <div class="review-item"><strong>الهاتف:</strong> ${document.getElementById('phone').value}</div>
+                <div class="review-item"><strong>تاريخ الميلاد:</strong> ${document.getElementById('dob').value}</div>
+                <div class="review-item"><strong>نوع الجلسة:</strong> ${currentOrder.type}</div>
+                <div class="review-item"><strong>المدة:</strong> ${currentOrder.duration}</div>
+                <div class="review-item"><strong>الطريقة:</strong> ${currentOrder.method}</div>
+                <div class="review-item"><strong>التحدي:</strong> ${document.getElementById('challenge').value}</div>
+            `;
+            goToStep(6);
+        }
+
+        function showFinalPrice() {
+            const prices = JSON.parse(localStorage.getItem('agency_consult_prices')) || { p30: 15, p60: 30, p90: 45 };
+            let finalPrice = 0;
+            if(currentOrder.duration === '30 دقيقة') finalPrice = prices.p30;
+            else if(currentOrder.duration === '60 دقيقة') finalPrice = prices.p60;
+            else if(currentOrder.duration === '90 دقيقة') finalPrice = prices.p90;
+
+            document.getElementById('durFinalText').innerText = currentOrder.duration;
+            document.getElementById('finalPriceValue').innerText = finalPrice.toFixed(2) + " JOD";
+            currentOrder.finalPrice = finalPrice;
+            goToStep(7);
+        }
+
+        function submitFinalConsultation() {
+    if(!document.getElementById('agreeCheckbox').checked) return alert("يرجى الموافقة على الشروط");
+    
+    const user = JSON.parse(localStorage.getItem('currentUser'));
+    const order = {
+        id: 'CONS-' + Date.now(),
+        userEmail: user.email,
+        fullName: document.getElementById('fullName').value,
+        phone: document.getElementById('phone').value,
+        dob: document.getElementById('dob').value,
+        challenge: document.getElementById('challenge').value,
+        details: document.getElementById('details').value,
+        ...currentOrder,
+        status: 'pending',
+        timestamp: new Date().toLocaleString()
+    };
+
+    let all = JSON.parse(localStorage.getItem('agency_consultations')) || [];
+    all.push(order);
+    localStorage.setItem('agency_consultations', JSON.stringify(all));
+
+    // === هذا هو سطر التنبيه الجديد ===
+    createNotification(user.email, 'تم حجز الاستشارة بنجاح 🤝', 'تم استلام طلبك لجلسة ' + currentOrder.type + '، سيتم التواصل معك قريباً لتأكيد الموعد.', 'consultations.html');
+
+    document.getElementById('bookingSteps').classList.add('hidden');
+    document.getElementById('successScreen').classList.remove('hidden');
+}
+
+        function loadMyConsultations() {
+            const user = JSON.parse(localStorage.getItem('currentUser'));
+            const all = JSON.parse(localStorage.getItem('agency_consultations')) || [];
+            const my = all.filter(c => c.userEmail === user.email);
+            const grid = document.getElementById('userConsultGrid');
+            grid.innerHTML = '';
+            
+            if(my.length === 0) { document.getElementById('emptyMsg').classList.remove('hidden'); return; }
+            document.getElementById('emptyMsg').classList.add('hidden');
+
+            my.forEach(c => {
+                grid.innerHTML += `
+                    <div class="c-card glass">
+                        <div class="c-badge badge-${c.status}">${c.status === 'pending' ? 'قيد الانتظار' : c.status === 'confirmed' ? 'مؤكدة' : 'منتهية'}</div>
+                        <h3>${c.type} (${c.duration})</h3>
+                        <p><strong>التكلفة:</strong> ${c.finalPrice} JOD</p>
+                        <p style="font-size:0.9rem; color:#666">${c.timestamp}</p>
+                        <hr style="margin:10px 0; opacity:0.1">
+                        <p>${c.status === 'pending' ? 'سيتم تحديد الموعد قريباً والتواصل معك.' : 'الموعد: ' + c.date}</p>
+                        ${c.status === 'confirmed' ? `<p>المكان/الرابط: ${c.location}</p>` : ''}
+                        ${c.status === 'finished' ? `<div class="review-box" style="margin-top:10px; background:#f9f9f9">النتائج: ${c.results}</div>` : ''}
+                    </div>
+                `;
+            });
+        }
+
+        function switchTab(id) {
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            event.target.classList.add('active');
+        }
+        function toggleMenu() { document.getElementById('sideMenu').classList.toggle('active'); }
+    </script>
+</body>
+</html>

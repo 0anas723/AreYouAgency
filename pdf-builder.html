@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>مصنع السير الذاتية الاحترافي | AreYouAgency</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        :root { --navy: #080912; --purple: #71338a; --gold: #d4af37; --blue: #2c3e50; }
+        * { box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+        body { background: #0b0d17; color: white; margin: 0; display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+
+        /* سلايدر الـ 10 قوالب الحقيقية */
+        .template-slider { background: #161b22; padding: 15px; display: flex; gap: 15px; overflow-x: auto; border-bottom: 2px solid var(--purple); }
+        .tpl-card { min-width: 140px; height: 190px; background: #000; border-radius: 10px; cursor: pointer; border: 3px solid transparent; transition: 0.4s; position: relative; }
+        .tpl-card img { width: 100%; height: 100%; object-fit: cover; opacity: 0.6; border-radius: 7px; }
+        .tpl-card.active { border-color: var(--purple); transform: scale(1.05); }
+        .tpl-card.active img { opacity: 1; }
+        .tpl-card span { position: absolute; bottom: 5px; width: 100%; text-align: center; font-size: 0.7rem; background: rgba(0,0,0,0.6); }
+
+        .main-container { display: flex; flex: 1; overflow: hidden; }
+        .sidebar-inputs { width: 450px; background: #0d1117; padding: 25px; overflow-y: auto; border-left: 1px solid #30363d; }
+        .preview-pane { flex: 1; background: #333; display: flex; justify-content: center; padding: 30px; overflow-y: auto; }
+
+        /* إعدادات الورقة للـ ATS */
+        #cv-render { width: 210mm; min-height: 297mm; background: white; color: black; position: relative; overflow: hidden; }
+        .section-box { background: rgba(255,255,255,0.03); padding: 15px; border-radius: 10px; margin-bottom: 15px; border: 1px solid #30363d; }
+        input, textarea { width: 100%; padding: 10px; margin: 5px 0; background: #010409; border: 1px solid #333; color: white; border-radius: 6px; }
+        .btn-save { background: #27ae60; color: white; width: 100%; padding: 15px; border: none; border-radius: 10px; font-weight: 900; cursor: pointer; font-size: 1.1rem; }
+
+        /* تصنيفات القوالب الـ 10 (CSS Classes) */
+        .ats-text { font-size: 10pt; line-height: 1.5; text-align: justify; }
+        h2.ats-header { border-bottom: 2px solid #333; margin-top: 20px; padding-bottom: 5px; font-size: 14pt; }
+    </style>
+</head>
+<body>
+
+    <div class="template-slider">
+        <div class="tpl-card active" onclick="setTpl(1)"><img src="https://f.top4top.io/p_3725eovez1.png"><span>الملكي الرسمي</span></div>
+        <div class="tpl-card" onclick="setTpl(2)"><img src="https://a.top4top.io/p_3725s57v01.png"><span>الحديث الأزرق</span></div>
+        <div class="tpl-card" onclick="setTpl(3)"><img src="https://d.top4top.io/p_3725zzyog1.png"><span>التنفيذي الذهبي</span></div>
+        <div class="tpl-card" onclick="setTpl(4)"><img src="https://h.top4top.io/p_37251vp6i1.png"><span>الإبداعي المرن</span></div>
+        <div class="tpl-card" onclick="setTpl(5)"><img src="https://k.top4top.io/p_37254s1oa1.png"><span>الأنيق العمودي</span></div>
+        <div class="tpl-card" onclick="setTpl(6)"><img src="https://d.top4top.io/p_3725tbx511.png"><span>البسيط السريع</span></div>
+        <div class="tpl-card" onclick="setTpl(7)"><img src="https://j.top4top.io/p_3725078il1.png"><span>المسار المهني</span></div>
+        <div class="tpl-card" onclick="setTpl(8)"><img src="https://b.top4top.io/p_3725ie0t01.png"><span>قالب الشركات</span></div>
+        <div class="tpl-card" onclick="setTpl(9)"><img src="https://f.top4top.io/p_3725eovez1.png"><span>المهندس التقني</span></div>
+        <div class="tpl-card" onclick="setTpl(10)"><img src="https://a.top4top.io/p_3725s57v01.png"><span>القائد الإداري</span></div>
+    </div>
+
+    <div class="main-container">
+        <div class="sidebar-inputs">
+            <div class="section-box">
+                <h4><i class="fas fa-user"></i> البيانات الشخصية</h4>
+                <input type="text" id="name" placeholder="الاسم الكامل" oninput="draw()">
+                <input type="text" id="job" placeholder="المسمى الوظيفي" oninput="draw()">
+                <input type="text" id="phone" placeholder="رقم الهاتف" oninput="draw()">
+                <input type="text" id="email" placeholder="البريد الإلكتروني" oninput="draw()">
+            </div>
+            <div class="section-box">
+                <h4><i class="fas fa-briefcase"></i> الخبرة العمليّة</h4>
+                <input type="text" id="comp" placeholder="اسم الشركة" oninput="draw()">
+                <input type="text" id="dates" placeholder="الفترة (مثلاً: 2021 - الآن)" oninput="draw()">
+                <textarea id="tasks" rows="5" placeholder="شرح المهام (استخدم نقاط • لزيادة قوة الـ ATS)" oninput="draw()"></textarea>
+            </div>
+            <div class="section-box">
+                <h4><i class="fas fa-graduation-cap"></i> التعليم والشهادات</h4>
+                <input type="text" id="edu" placeholder="الجامعة والتخصص" oninput="draw()">
+                <textarea id="certs" rows="3" placeholder="الشهادات الإضافية" oninput="draw()"></textarea>
+            </div>
+            <div class="section-box">
+                <h4><i class="fas fa-star"></i> المهارات</h4>
+                <input type="text" id="skills" placeholder="مهاراتك (افصل بينها بفاصلة)" oninput="draw()">
+            </div>
+            <button class="btn-save" onclick="downloadPDF()">تحميل ملف PDF (ATS جاهز)</button>
+        </div>
+
+        <div class="preview-pane">
+            <div id="cv-render"></div>
+        </div>
+    </div>
+
+<script>
+    let currentTpl = 1;
+    function setTpl(n) {
+        currentTpl = n;
+        document.querySelectorAll('.tpl-card').forEach((c, i) => c.classList.toggle('active', i+1 === n));
+        draw();
+    }
+
+   function renderCV() {
+        const d = {
+            name: document.getElementById('f-name')?.value || "الاسم الكامل",
+            job: document.getElementById('f-job')?.value || "المسمى الوظيفي",
+            phone: document.getElementById('f-phone')?.value || "07XXXXXXXX",
+            email: document.getElementById('f-email')?.value || "mail@example.com",
+            comp: document.getElementById('f-comp')?.value || "اسم الشركة",
+            dates: document.getElementById('f-date')?.value || "2020 - الآن",
+            tasks: document.getElementById('f-tasks')?.value || "• شرح المهام والمسؤوليات...",
+            edu: document.getElementById('f-edu')?.value || "التخصص الجامعي",
+            certs: document.getElementById('f-certs')?.value || "الشهادات والكورسات",
+            skills: document.getElementById('f-skills')?.value || "مهارة 1، مهارة 2"
+        };
+
+        const render = document.getElementById('cv-render');
+        render.innerHTML = ""; 
+
+        // القالب 1: رويال (سايد بار غامق)
+        if (activeTpl === 1) {
+            render.innerHTML = `<div style="display:grid; grid-template-columns: 260px 1fr; min-height:297mm; background:white;">
+                <div style="background:#080912; color:white; padding:40px 20px;">
+                    <h3 style="border-bottom:2px solid #71338a">اتصال</h3><p>${d.phone}<br>${d.email}</p>
+                    <h3 style="border-bottom:2px solid #71338a; margin-top:30px">المهارات</h3><p>${d.skills}</p>
+                </div>
+                <div style="padding:50px; color:black;">
+                    <h1 style="font-size:35pt; color:#71338a; margin:0">${d.name}</h1><h2>${d.job}</h2>
+                    <h3 style="border-bottom:2px solid #333; margin-top:40px">الخبرة العملية</h3>
+                    <p><strong>${d.comp}</strong> (${d.dates})</p><p style="white-space:pre-line">${d.tasks}</p>
+                </div></div>`;
+        } 
+        // القالب 2: هيدر أزرق فخم
+        else if (activeTpl === 2) {
+            render.innerHTML = `<div style="background:white; color:black; min-height:297mm;">
+                <div style="background:#2c3e50; color:white; padding:40px; text-align:center;">
+                    <h1 style="margin:0">${d.name}</h1><p style="font-size:1.5rem">${d.job}</p>
+                </div>
+                <div style="padding:40px;">
+                    <p style="text-align:center; border-bottom:1px solid #eee; padding-bottom:10px">${d.phone} | ${d.email}</p>
+                    <h3 style="color:#2c3e50">الخبرات</h3><p><strong>${d.comp}</strong><br>${d.tasks}</p>
+                </div></div>`;
+        }
+        // القالب 3: ذهبي تنفيذي
+        else if (activeTpl === 3) {
+            render.innerHTML = `<div style="padding:50px; border-right:20px solid #d4af37; background:white; color:black; min-height:297mm;">
+                <h1 style="font-size:38pt; margin:0">${d.name}</h1><h2 style="color:#d4af37">${d.job}</h2>
+                <div style="margin-top:40px"><h3 style="background:#1a1a1a; color:white; padding:10px">المسار المهني</h3>
+                <p><strong>${d.comp}</strong> | ${d.dates}</p><p>${d.tasks}</p></div></div>`;
+        }
+        // القالب 4: الشبكة المودرن
+        else if (activeTpl === 4) {
+            render.innerHTML = `<div style="padding:40px; background:#f4f4f4; color:black; display:grid; grid-template-columns:1fr 1fr; gap:20px; min-height:297mm;">
+                <div style="grid-column: 1/3; background:white; padding:20px; border-left:10px solid #71338a"><h1>${d.name}</h1><p>${d.job}</p></div>
+                <div style="background:white; padding:20px;"><h3>الخبرة</h3><p>${d.tasks}</p></div>
+                <div style="background:white; padding:20px;"><h3>التعليم</h3><p>${d.edu}</p></div></div>`;
+        }
+        // القالب 5: كلاسيكي (ATS Optimized)
+        else if (activeTpl === 5) {
+            render.innerHTML = `<div style="padding:60px; background:white; color:black; min-height:297mm;">
+                <h1 style="text-align:center; border-bottom:2px solid #000">${d.name}</h1>
+                <p style="text-align:center; font-weight:bold;">${d.job} | ${d.email}</p>
+                <h3 style="margin-top:40px">الخبرة المهنية</h3><hr><p><strong>${d.comp}</strong> (${d.dates})</p><p>${d.tasks}</p></div>`;
+        }
+        // القالب 6: القالب الأنيق البسيط
+        else if (activeTpl === 6) {
+            render.innerHTML = `<div style="padding:50px; background:white; color:#333; min-height:297mm;">
+                <div style="display:flex; justify-content:space-between; border-bottom:1px solid #ddd; padding-bottom:20px;">
+                    <div><h1>${d.name}</h1><p>${d.job}</p></div><div style="text-align:left">${d.phone}</div>
+                </div>
+                <div style="margin-top:40px"><h3>الخبرة</h3><p>${d.tasks}</p></div></div>`;
+        }
+        // القالب 7: التقني (Dark Sidebar Left)
+        else if (activeTpl === 7) {
+            render.innerHTML = `<div style="display:grid; grid-template-columns: 280px 1fr; min-height:297mm; background:white;">
+                <div style="background:#2c3e50; color:white; padding:40px;"><h3>المهارات</h3><p>${d.skills}</p></div>
+                <div style="padding:50px; color:black;"><h1>${d.name}</h1><h3 style="color:#007bff">${d.job}</h3><hr><p>${d.tasks}</p></div></div>`;
+        }
+        // القالب 8: قالب الشركات (Boxed)
+        else if (activeTpl === 8) {
+            render.innerHTML = `<div style="padding:50px; background:white; color:black; border:15px solid #eee; min-height:297mm;">
+                <h1 style="background:#222; color:white; display:inline-block; padding:10px 20px">${d.name}</h1>
+                <div style="margin-top:30px"><h3>الخبرات</h3><p>${d.tasks}</p></div></div>`;
+        }
+        // القالب 9: الخطوط الأرجوانية الجانبية
+        else if (activeTpl === 9) {
+            render.innerHTML = `<div style="padding:50px; background:white; color:black; min-height:297mm;">
+                <div style="border-right:8px solid #71338a; padding-right:20px"><h1>${d.name}</h1><p>${d.job}</p></div>
+                <div style="margin-top:40px"><h3>الخبرة المهنية</h3><p>${d.tasks}</p></div></div>`;
+        }
+        // القالب 10: القائد الإداري (Two Columns)
+        else if (activeTpl === 10) {
+            render.innerHTML = `<div style="padding:60px; background:white; color:black; border-top:20px solid #2c3e50; min-height:297mm;">
+                <h1 style="text-align:center">${d.name}</h1>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:40px; margin-top:40px">
+                    <div><h3>الخبرة</h3><p>${d.tasks}</p></div><div><h3>التعليم</h3><p>${d.edu}</p></div>
+                </div></div>`;
+        }
+    }
+    function downloadPDF() {
+        const element = document.getElementById('cv-render');
+        html2pdf().from(element).set({
+            margin: 0,
+            filename: 'ATS_Resume_AreYouAgency.pdf',
+            html2canvas: { scale: 3, useCORS: true },
+            jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+        }).save();
+    }
+    window.onload = draw;
+</script>
+</body>
+</html>

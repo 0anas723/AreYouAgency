@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>مجتمع المحترفين | Are You Agency</title>
+    <link rel="icon" type="image/png" href="https://i.top4top.io/p_33318m67m1.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="اكتشف محترفي Are You Agency واعرض سيرهم الذاتية التفاعلية">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        :root {
+            --navy: #080912;
+            --purple: #71338a;
+            --purple-light: #9b59b6;
+            --glass: rgba(255, 255, 255, 0.05);
+            --border: rgba(255, 255, 255, 0.1);
+            --gold: #d4af37;
+        }
+        
+        body {
+            background: var(--navy);
+            color: white;
+            min-height: 100vh;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        /* Robot Check Overlay */
+        .robot-check-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(8, 9, 18, 0.95);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .robot-check-box {
+            background: var(--glass);
+            border: 1px solid var(--border);
+            border-radius: 30px;
+            padding: 50px 40px;
+            text-align: center;
+            max-width: 450px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .robot-check-box h2 {
+            margin-bottom: 20px;
+            color: var(--purple);
+        }
+
+        .captcha-challenge {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+        }
+
+        .captcha-question {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .captcha-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .captcha-option {
+            background: rgba(113, 51, 138, 0.2);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .captcha-option:hover {
+            background: rgba(113, 51, 138, 0.4);
+            border-color: var(--purple);
+            transform: translateY(-2px);
+        }
+
+        .captcha-option.correct {
+            background: #27ae60 !important;
+            border-color: #27ae60 !important;
+        }
+
+        .captcha-option.wrong {
+            background: #e74c3c !important;
+            border-color: #e74c3c !important;
+        }
+
+        .robot-status {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        .robot-status i {
+            font-size: 1.5rem;
+            color: var(--purple);
+        }
+
+        /* Main Content */
+        .community-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 120px 20px 50px;
+        }
+
+        .community-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .community-header h1 {
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, white, var(--purple-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .community-header p {
+            opacity: 0.7;
+            font-size: 1.1rem;
+        }
+
+        .stats-bar {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--purple);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        /* Search and Filters */
+        .search-filters {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .search-input {
+            flex: 1;
+            min-width: 250px;
+            max-width: 400px;
+            padding: 15px 25px;
+            border-radius: 15px;
+            border: 1px solid var(--border);
+            background: var(--glass);
+            color: white;
+            font-family: 'Cairo';
+            font-size: 1rem;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--purple);
+        }
+
+        .filter-select {
+            padding: 15px 25px;
+            border-radius: 15px;
+            border: 1px solid var(--border);
+            background: var(--glass);
+            color: white;
+            font-family: 'Cairo';
+            font-size: 0.95rem;
+            cursor: pointer;
+        }
+
+        .filter-select option {
+            background: var(--navy);
+            color: white;
+        }
+
+        /* Members Grid */
+        .members-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .member-card {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: 25px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .member-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--purple), var(--gold), var(--purple));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .member-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--purple);
+            box-shadow: 0 20px 40px rgba(113, 51, 138, 0.3);
+        }
+
+        .member-card:hover::before {
+            opacity: 1;
+        }
+
+        .member-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 3px solid var(--purple);
+            margin: 0 auto 15px;
+            object-fit: cover;
+            background: var(--purple);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: white;
+        }
+
+        .member-name {
+            font-size: 1.3rem;
+            font-weight: 900;
+            margin-bottom: 5px;
+        }
+
+        .member-job {
+            color: var(--purple);
+            font-weight: 700;
+            font-size: 0.95rem;
+            margin-bottom: 10px;
+        }
+
+        .member-location {
+            font-size: 0.85rem;
+            opacity: 0.6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .member-skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            justify-content: center;
+            margin-top: 15px;
+        }
+
+        .skill-tag {
+            background: rgba(113, 51, 138, 0.2);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .member-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .action-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            background: var(--glass);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+
+        .action-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .action-btn.view { border-color: var(--purple); color: var(--purple); }
+        .action-btn.view:hover { background: rgba(113, 51, 138, 0.2); }
+        .action-btn.wa { border-color: #25D366; color: #25D366; }
+        .action-btn.wa:hover { background: rgba(37, 211, 102, 0.2); }
+        .action-btn.li { border-color: #0077B5; color: #0077B5; }
+        .action-btn.li:hover { background: rgba(0, 119, 181, 0.2); }
+
+        /* Loading State */
+        .loading-grid {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 60px;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid var(--border);
+            border-top-color: var(--purple);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            color: var(--purple);
+            opacity: 0.5;
+            margin-bottom: 20px;
+        }
+
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 40px;
+        }
+
+        .page-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: var(--glass);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: 700;
+        }
+
+        .page-btn:hover, .page-btn.active {
+            background: var(--purple);
+            border-color: var(--purple);
+        }
+
+        @media (max-width: 768px) {
+            .community-header h1 { font-size: 1.8rem; }
+            .stats-bar { gap: 20px; }
+            .search-filters { flex-direction: column; align-items: stretch; }
+            .search-input, .filter-select { min-width: auto; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Robot Check Overlay -->
+    <div class="robot-check-overlay" id="robotCheck">
+        <div class="robot-check-box">
+            <img src="https://b.top4top.io/p_3691zlrwu1.jpg" style="width:80px;border-radius:50%;margin-bottom:20px;border:2px solid var(--purple);" alt="Logo">
+            <h2>مجتمع Are You Agency</h2>
+            <p style="opacity:0.7;margin-bottom:20px;">يرجى إتمام التحقق البسيط للمتابعة</p>
+            
+            <div class="captcha-challenge" id="captchaChallenge">
+                <div class="captcha-question" id="captchaQuestion"></div>
+                <div class="captcha-options" id="captchaOptions"></div>
+            </div>
+
+            <div class="robot-status">
+                <i class="fas fa-shield-alt"></i>
+                <span>حماية متقدمة - Verification v3.5</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-header glass" style="position:fixed;top:0;width:100%;z-index:900;">
+        <nav>
+            <a href="index.html" class="logo-container">
+                <img src="https://b.top4top.io/p_3691zlrwu1.jpg" alt="Logo" class="logo-img">
+                <div class="brand-name"><span class="text-are-you">Are You</span><span class="text-agency">Agency</span></div>
+            </a>
+            <div class="nav-right">
+                <a href="profile.html" style="text-decoration:none;display:flex;align-items:center;">
+                    <span id="userDisplayName" style="font-weight:900;color:var(--purple);margin-left:15px;font-size:0.9rem;cursor:pointer;"></span>
+                </a>
+                <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+            </div>
+        </nav>
+    </div>
+
+    <aside class="side-menu glass" id="sideMenu">
+        <ul class="menu-list">
+            <li><a href="index.html"><i class="fas fa-home"></i> الرئيسية</a></li>
+            <li><a href="academy.html"><i class="fas fa-graduation-cap"></i> الأكاديمية</a></li>
+            <li><a href="cv-builder.html"><i class="fas fa-address-card"></i> بناء CV</a></li>
+            <li><a href="community.html" style="color:var(--purple);"><i class="fas fa-users"></i> المجتمع</a></li>
+            <li class="logout-item"><a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> تسجيل الخروج</a></li>
+        </ul>
+    </aside>
+
+    <div class="community-container" id="mainContent" style="display:none;">
+        <div class="community-header">
+            <h1><i class="fas fa-users" style="color:var(--purple);margin-left:10px;"></i> مجتمع المحترفين</h1>
+            <p>اكتشف سير المحترفين في مجتمع Are You Agency</p>
+        </div>
+
+        <div class="stats-bar">
+            <div class="stat-item">
+                <div class="stat-number" id="totalMembers">0</div>
+                <div class="stat-label">عضو مسجل</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="publicCVs">0</div>
+                <div class="stat-label">سيرة علنية</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="totalViews">0</div>
+                <div class="stat-label">مشاهدة</div>
+            </div>
+        </div>
+
+        <div class="search-filters">
+            <input type="text" class="search-input" id="searchInput" placeholder="🔍 ابحث بالاسم، المسمى الوظيفي، أو المهارة..." oninput="filterMembers()">
+            <select class="filter-select" id="categoryFilter" onchange="filterMembers()">
+                <option value="">جميع التخصصات</option>
+                <option value="تقنية">تقنية وبرمجة</option>
+                <option value="تصميم">تصميم وإبداع</option>
+                <option value="تسويق">تسويق ومبيعات</option>
+                <option value="إدارة">إدارة وأعمال</option>
+                <option value="تعليم">تعليم وتدريب</option>
+                <option value="صحة">صحة وطب</option>
+                <option value="هندسة">هندسة</option>
+                <option value="قانون">قانون واستشارات</option>
+            </select>
+            <select class="filter-select" id="sortFilter" onchange="filterMembers()">
+                <option value="newest">الأحدث</option>
+                <option value="name">حسب الاسم</option>
+                <option value="popular">الأكثر مشاهدة</option>
+            </select>
+        </div>
+
+        <div class="members-grid" id="membersGrid">
+            <!-- Members will be loaded dynamically -->
+        </div>
+
+        <div class="loading-grid" id="loadingGrid" style="display:none;">
+            <div class="spinner"></div>
+        </div>
+
+        <div class="empty-state" id="emptyState" style="display:none;">
+            <i class="fas fa-user-slash"></i>
+            <h3>لا توجد نتائج مطابقة</h3>
+            <p style="opacity:0.7;">جرب تغيير معايير البحث</p>
+        </div>
+
+        <div class="pagination" id="pagination"></div>
+    </div>
+
+    <footer class="main-footer glass" style="margin-top:50px;">
+        <div class="footer-content">
+            <p>© 2024 Are You Agency. جميع الحقوق محفوظة.</p>
+            <div class="social-links">
+                <a href="https://www.facebook.com/share/1AzrB7uaAF/?mibextid=wwXIfr" target="_blank"><i class="fab fa-facebook"></i></a>
+                <a href="https://www.instagram.com/areyouagency?igsh=MTJ6a2RuZXc2YWs0bQ%3D%3D&utm_source=qr" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="https://wa.me/962779268091?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20Are%20You%20Agency" target="_blank"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // === Robot Check System ===
+        let captchaAnswer = 0;
+        let isVerified = false;
+
+        // Check if already verified
+        if (sessionStorage.getItem('communityVerified') === 'true') {
+            document.getElementById('robotCheck').style.display = 'none';
+            document.getElementById('mainContent').style.display = 'block';
+            loadMembers();
+        } else {
+            generateCaptcha();
+        }
+
+        function generateCaptcha() {
+            const operations = [
+                { q: 'كم هو 7 + 5؟', a: 12 },
+                { q: 'كم هو 15 - 8؟', a: 7 },
+                { q: 'كم هو 6 × 4؟', a: 24 },
+                { q: 'كم هو 36 ÷ 6؟', a: 6 },
+                { q: 'كم هو 9 + 11؟', a: 20 },
+                { q: 'كم هو 100 ÷ 4؟', a: 25 },
+                { q: 'كم هو 8 × 3؟', a: 24 },
+                { q: 'كم هو 50 - 27؟', a: 23 }
+            ];
+
+            const selected = operations[Math.floor(Math.random() * operations.length)];
+            captchaAnswer = selected.a;
+            document.getElementById('captchaQuestion').textContent = selected.q;
+
+            // Generate options
+            const options = [selected.a];
+            while (options.length < 4) {
+                const wrong = selected.a + Math.floor(Math.random() * 10) - 5;
+                if (wrong !== selected.a && wrong > 0 && !options.includes(wrong)) {
+                    options.push(wrong);
+                }
+            }
+
+            // Shuffle options
+            options.sort(() => Math.random() - 0.5);
+
+            const optionsContainer = document.getElementById('captchaOptions');
+            optionsContainer.innerHTML = '';
+
+            options.forEach(opt => {
+                const btn = document.createElement('div');
+                btn.className = 'captcha-option';
+                btn.textContent = opt;
+                btn.onclick = () => checkAnswer(opt, btn);
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(selected, btnElement) {
+            if (selected === captchaAnswer) {
+                btnElement.classList.add('correct');
+                isVerified = true;
+                sessionStorage.setItem('communityVerified', 'true');
+                
+                setTimeout(() => {
+                    document.getElementById('robotCheck').style.display = 'none';
+                    document.getElementById('mainContent').style.display = 'block';
+                    loadMembers();
+                }, 800);
+            } else {
+                btnElement.classList.add('wrong');
+                setTimeout(() => {
+                    btnElement.classList.remove('wrong');
+                    generateCaptcha();
+                }, 1000);
+            }
+        }
+
+        // === Members Data Management ===
+        let allMembers = [];
+        let filteredMembers = [];
+        let currentPage = 1;
+        const itemsPerPage = 12;
+
+        function loadMembers() {
+            document.getElementById('loadingGrid').style.display = 'flex';
+            
+            // Simulate loading delay
+            setTimeout(() => {
+                // Load from localStorage (simulating database)
+                const storedCVs = JSON.parse(localStorage.getItem('agency_web_cvs') || '[]');
+                const storedProfiles = JSON.parse(localStorage.getItem('agency_profiles') || '[]');
+                
+                // Combine and process data
+                allMembers = [];
+                
+                // Add Web CVs
+                storedCVs.forEach((cv, index) => {
+                    if (cv.name) {
+                        allMembers.push({
+                            id: `cv_${index}`,
+                            name: cv.name,
+                            job: cv.job || 'محترف',
+                            location: cv.location || '',
+                            image: cv.image || null,
+                            skills: cv.skills || '',
+                            category: categorizeByJob(cv.job),
+                            views: Math.floor(Math.random() * 500) + 50,
+                            createdAt: cv.createdAt || new Date().toISOString(),
+                            username: generateUsername(cv.name),
+                            whatsapp: cv.whatsapp || '',
+                            linkedin: cv.linkedin || '',
+                            email: cv.email || ''
+                        });
+                    }
+                });
+
+                // Add some demo members for display
+                if (allMembers.length < 6) {
+                    const demoMembers = [
+                        { name: 'أحمد محمد', job: 'مطور ويب', location: 'عمان، الأردن', skills: 'JavaScript, React, Node.js', category: 'تقنية' },
+                        { name: 'فاطمة علي', job: 'مصممة جرافيك', location: 'دبي، الإمارات', skills: 'Photoshop, Illustrator, Figma', category: 'تصميم' },
+                        { name: 'خالد حسن', job: 'مدير تسويق', location: 'الرياض، السعودية', skills: 'SEO, SEM, Social Media', category: 'تسويق' },
+                        { name: 'نور الدين', job: 'مهندس برمجيات', location: 'الدوحة، قطر', skills: 'Python, Java, AWS', category: 'تقنية' },
+                        { name: 'سارة محمود', job: 'مدربة تطوير ذات', location: 'القاهرة، مصر', skills: 'Coaching, Public Speaking', category: 'تعليم' },
+                        { name: 'عمر فاروق', job: 'محاسب قانوني', location: 'المنامة، البحرين', skills: 'Accounting, Audit, Tax', category: 'إدارة' }
+                    ];
+
+                    demoMembers.forEach((demo, idx) => {
+                        allMembers.push({
+                            id: `demo_${idx}`,
+                            name: demo.name,
+                            job: demo.job,
+                            location: demo.location,
+                            image: null,
+                            skills: demo.skills,
+                            category: demo.category,
+                            views: Math.floor(Math.random() * 300) + 100,
+                            createdAt: new Date().toISOString(),
+                            username: generateUsername(demo.name),
+                            whatsapp: '',
+                            linkedin: '',
+                            email: ''
+                        });
+                    });
+                }
+
+                // Update stats
+                document.getElementById('totalMembers').textContent = allMembers.length;
+                document.getElementById('publicCVs').textContent = allMembers.filter(m => m.views > 0).length;
+                document.getElementById('totalViews').textContent = allMembers.reduce((sum, m) => sum + m.views, 0);
+
+                filteredMembers = [...allMembers];
+                filterMembers();
+                
+                document.getElementById('loadingGrid').style.display = 'none';
+            }, 1000);
+        }
+
+        function categorizeByJob(job) {
+            if (!job) return 'أخرى';
+            const jobLower = job.toLowerCase();
+            if (jobLower.includes('مطور') || jobLower.includes('برمج') || jobLower.includes('web') || jobLower.includes('software')) return 'تقنية';
+            if (jobLower.includes('مصمم') || jobLower.includes('design') || jobLower.includes('جرافيك')) return 'تصميم';
+            if (jobLower.includes('تسويق') || jobLower.includes('marketing') || jobLower.includes('sales')) return 'تسويق';
+            if (jobLower.includes('مدير') || jobLower.includes('manager') || jobLower.includes('admin')) return 'إدارة';
+            if (jobLower.includes('مدرب') || jobLower.includes('trainer') || jobLower.includes('teacher')) return 'تعليم';
+            return 'أخرى';
+        }
+
+        function generateUsername(name) {
+            return name.replace(/\s+/g, '-').toLowerCase().substring(0, 20);
+        }
+
+        function filterMembers() {
+            const search = document.getElementById('searchInput').value.toLowerCase();
+            const category = document.getElementById('categoryFilter').value;
+            const sort = document.getElementById('sortFilter').value;
+
+            filteredMembers = allMembers.filter(member => {
+                const matchSearch = !search || 
+                    member.name.toLowerCase().includes(search) ||
+                    member.job.toLowerCase().includes(search) ||
+                    member.skills.toLowerCase().includes(search) ||
+                    member.location.includes(search);
+                
+                const matchCategory = !category || member.category === category;
+                
+                return matchSearch && matchCategory;
+            });
+
+            // Sort
+            if (sort === 'newest') {
+                filteredMembers.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+            } else if (sort === 'name') {
+                filteredMembers.sort((a, b) => a.name.localeCompare(b.name, 'ar'));
+            } else if (sort === 'popular') {
+                filteredMembers.sort((a, b) => b.views - a.views);
+            }
+
+            currentPage = 1;
+            renderMembers();
+            renderPagination();
+        }
+
+        function renderMembers() {
+            const grid = document.getElementById('membersGrid');
+            const start = (currentPage - 1) * itemsPerPage;
+            const end = start + itemsPerPage;
+            const pageMembers = filteredMembers.slice(start, end);
+
+            if (pageMembers.length === 0) {
+                grid.innerHTML = '';
+                document.getElementById('emptyState').style.display = 'block';
+                return;
+            }
+
+            document.getElementById('emptyState').style.display = 'none';
+
+            grid.innerHTML = pageMembers.map(member => {
+                const avatarHTML = member.image 
+                    ? `<img src="${member.image}" class="member-avatar" alt="${member.name}">`
+                    : `<div class="member-avatar">${member.name.charAt(0)}</div>`;
+
+                const skillsHTML = member.skills 
+                    ? member.skills.split(',').slice(0, 3).map(s => `<span class="skill-tag">${s.trim()}</span>`).join('')
+                    : '';
+
+                return `
+                    <div class="member-card" onclick="viewProfile('${member.username}')">
+                        ${avatarHTML}
+                        <h3 class="member-name">${member.name}</h3>
+                        <p class="member-job">${member.job}</p>
+                        ${member.location ? `<p class="member-location"><i class="fas fa-map-marker-alt"></i> ${member.location}</p>` : ''}
+                        <div class="member-skills">${skillsHTML}</div>
+                        <div class="member-actions">
+                            <a href="web-view.html?user=${member.username}" class="action-btn view" title="عرض السيرة" onclick="event.stopPropagation()"><i class="fas fa-eye"></i></a>
+                            ${member.whatsapp ? `<a href="https://wa.me/${member.whatsapp.replace(/[^0-9+]/g, '')}" class="action-btn wa" title="واتساب" onclick="event.stopPropagation()"><i class="fab fa-whatsapp"></i></a>` : ''}
+                            ${member.linkedin ? `<a href="${member.linkedin}" class="action-btn li" title="لينكدإن" onclick="event.stopPropagation()"><i class="fab fa-linkedin-in"></i></a>` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderPagination() {
+            const pagination = document.getElementById('pagination');
+            const totalPages = Math.ceil(filteredMembers.length / itemsPerPage);
+
+            if (totalPages <= 1) {
+                pagination.innerHTML = '';
+                return;
+            }
+
+            let html = '';
+            
+            if (currentPage > 1) {
+                html += `<div class="page-btn" onclick="goToPage(${currentPage - 1})"><i class="fas fa-chevron-right"></i></div>`;
+            }
+
+            for (let i = 1; i <= Math.min(totalPages, 5); i++) {
+                html += `<div class="page-btn ${i === currentPage ? 'active' : ''}" onclick="goToPage(${i})">${i}</div>`;
+            }
+
+            if (currentPage < totalPages) {
+                html += `<div class="page-btn" onclick="goToPage(${currentPage + 1})"><i class="fas fa-chevron-left"></i></div>`;
+            }
+
+            pagination.innerHTML = html;
+        }
+
+        function goToPage(page) {
+            currentPage = page;
+            renderMembers();
+            renderPagination();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function viewProfile(username) {
+            window.location.href = `web-view.html?user=${username}`;
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            if (sessionStorage.getItem('communityVerified') === 'true') {
+                document.getElementById('mainContent').style.display = 'block';
+                loadMembers();
+            }
+        });
+    </script>
+</body>
+</html>

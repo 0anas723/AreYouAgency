@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 - الصفحة غير موجودة | Are You Agency</title>
+    <link rel="icon" type="image/jpeg" href="https://j.top4top.io/p_3696x68up1.jpg">
+    
+    <!-- الخطوط والأيقونات -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- ربط ملف الستايل الموحد -->
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* إعدادات خاصة بصفحة 404 للحفاظ على التناسق */
+        :root { 
+            --navy: #080912; 
+            --purple: #71338a; 
+            --glass: rgba(255, 255, 255, 0.05); 
+            --border: rgba(255, 255, 255, 0.15); 
+        }
+        
+        body { 
+            background: var(--navy); 
+            color: white; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            min-height: 100vh; 
+            margin: 0; 
+            overflow: hidden; 
+            font-family: 'Cairo', sans-serif;
+        }
+
+        /* خلفية Mesh Gradient متناسقة مع الموقع */
+        .mesh-bg { 
+            position: fixed; 
+            top: 0; left: 0; 
+            width: 100%; height: 100%; 
+            z-index: -1; 
+            background: radial-gradient(circle at 20% 30%, rgba(162, 210, 255, 0.15) 0%, transparent 40%), 
+                        radial-gradient(circle at 80% 70%, rgba(113, 51, 138, 0.3) 0%, transparent 40%); 
+            filter: blur(80px); 
+        }
+
+        /* البطاقة الزجاجية المركزية (Glassmorphism) */
+        .error-card {
+            background: var(--glass);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid var(--border);
+            border-radius: 40px;
+            padding: 60px 40px;
+            max-width: 600px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.4), inset 0 0 20px rgba(113, 51, 138, 0.1);
+            animation: cardEntrance 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            position: relative;
+        }
+
+        /* الأيقونة المتحركة (بوصلة ضائعة) */
+        .error-icon {
+            font-size: 5rem;
+            color: var(--purple);
+            margin-bottom: 20px;
+            text-shadow: 0 0 25px rgba(113, 51, 138, 0.8);
+            display: inline-block;
+            animation: float 3s ease-in-out infinite, spin 10s linear infinite;
+        }
+
+        /* النصوص المتوهجة */
+        .error-code {
+            font-size: 6rem;
+            font-weight: 900;
+            margin: 0;
+            line-height: 1;
+            background: linear-gradient(135deg, #fff, var(--purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(113, 51, 138, 0.5);
+        }
+
+        .error-title {
+            font-size: 2rem;
+            font-weight: 900;
+            margin: 15px 0;
+            color: #ffffff;
+        }
+
+        .error-desc {
+            font-size: 1.1rem;
+            color: #b0b0b0;
+            line-height: 1.6;
+            margin-bottom: 40px;
+        }
+
+        /* الأزرار الزجاجية */
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-glass {
+            padding: 15px 35px;
+            border-radius: 20px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-decoration: none;
+            transition: 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--purple);
+            color: white;
+            border: 1px solid var(--purple);
+            box-shadow: 0 10px 20px rgba(113, 51, 138, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: transparent;
+            transform: translateY(-5px);
+            box-shadow: 0 15px 25px rgba(113, 51, 138, 0.5);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: white;
+            transform: translateY(-5px);
+        }
+
+        /* الأنيميشن (الحركات) */
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(10deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        @keyframes cardEntrance {
+            from { opacity: 0; transform: translateY(50px) scale(0.9); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* التوافق مع الهواتف الذكية */
+        @media (max-width: 600px) {
+            .error-code { font-size: 4.5rem; }
+            .error-title { font-size: 1.5rem; }
+            .error-desc { font-size: 1rem; }
+            .btn-glass { width: 100%; justify-content: center; }
+            .error-card { padding: 40px 25px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- الخلفية الضبابية الموحدة للموقع -->
+    <div class="mesh-bg"></div>
+
+    <!-- البطاقة المركزية للخطأ -->
+    <div class="error-card">
+        
+        <!-- الأيقونة المتحركة (بوصلة مشعة) -->
+        <i class="fas fa-compass error-icon"></i>
+        
+        <!-- رقم الخطأ -->
+        <h1 class="error-code">404</h1>
+        
+        <!-- العنوان الرئيسي -->
+        <h2 class="error-title">عذراً.. الصفحة تاهت في وكالتنا!</h2>
+        
+        <!-- الوصف -->
+        <p class="error-desc">
+            يبدو أنك حاولت الوصول إلى رابط غير صحيح أو تم نقله.<br>لا تقلق، يمكنك العودة دائماً إلى المسار الصحيح.
+        </p>
+        
+        <!-- الأزرار التفاعلية -->
+        <div class="btn-group">
+            <a href="index.html" class="btn-glass btn-primary">
+                <i class="fas fa-home"></i> العودة للرئيسية
+            </a>
+            <a href="https://wa.me/962779268091" target="_blank" class="btn-glass btn-secondary">
+                <i class="fab fa-whatsapp" style="font-size: 1.2rem; color: #25D366;"></i> تواصل مع الدعم
+            </a>
+        </div>
+        
+    </div>
+
+    <!-- سكريبت الموقع الأصلي لضمان الحماية من الروبوتات وتوجيه الجلسات -->
+    <script src="script.js"></script>
+    
+</body>
+</html>

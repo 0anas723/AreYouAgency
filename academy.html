@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head> 
+    <title>الأكاديمية | AreYouAgency</title>
+    <link rel="icon" type="image/png" href="https://i.top4top.io/p_33318m67m1.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+   <link rel="stylesheet" href="style.css">
+   <style>
+        :root { --navy: #080912; --purple: #71338a; --glass: rgba(255, 255, 255, 0.1); --border: rgba(255, 255, 255, 0.2); }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+        body { background: #fff; color: var(--navy); overflow-x: hidden; }
+        .mesh-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -2; background: radial-gradient(circle at 20% 30%, #A2D2FF 0%, transparent 40%), radial-gradient(circle at 80% 70%, #CDB4DB 0%, transparent 40%); filter: blur(60px); opacity: 0.6; }
+        .glass { background: rgba(255,255,255,0.8); backdrop-filter: blur(15px); border: 1px solid var(--border); box-shadow: 0 8px 32px rgba(0,0,0,0.1); }
+        
+        header { position: fixed; top: 0; width: 100%; z-index: 1000; padding: 15px; }
+        nav { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+        .logo-img { height: 50px; border-radius: 50%; }
+
+        .page-container { padding: 100px 20px; max-width: 1200px; margin: 0 auto; }
+        .section-title { margin-bottom: 30px; border-right: 5px solid var(--purple); padding-right: 15px; font-weight: 900; }
+        
+        .courses-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
+        .course-card { border-radius: 20px; overflow: hidden; cursor: pointer; transition: 0.3s; position: relative; }
+        .course-card:hover { transform: translateY(-10px); }
+        .thumb { height: 180px; background-size: cover; background-position: center; }
+        .card-body { padding: 20px; }
+
+        /* واجهة المحاضرات الجديدة */
+        .player-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #080912; z-index: 2000; display: none; color: white; }
+        .player-grid { display: grid; grid-template-columns: 1fr 350px; height: 100vh; }
+        .video-side { padding: 20px; display: flex; flex-direction: column; }
+        video { width: 100%; border-radius: 15px; background: #000; }
+        .lessons-sidebar { background: rgba(255,255,255,0.05); padding: 20px; overflow-y: auto; border-right: 1px solid #333; }
+        .lesson-item { padding: 15px; border-radius: 10px; margin-bottom: 10px; cursor: pointer; background: rgba(255,255,255,0.03); display: flex; justify-content: space-between; align-items: center; }
+        .lesson-item.active { background: var(--purple); }
+        .lesson-item.locked { opacity: 0.5; cursor: not-allowed; }
+
+        /* نظام الاختبارات */
+        .quiz-box { display: none; padding: 40px; text-align: center; max-width: 600px; margin: 50px auto; background: rgba(255,255,255,0.1); border-radius: 20px; }
+        .ans-btn { display: block; width: 100%; padding: 15px; margin: 10px 0; border: 1px solid var(--purple); border-radius: 10px; background: transparent; color: white; cursor: pointer; }
+        .ans-btn:hover { background: var(--purple); }
+
+        /* الشهادة */
+        .cert-container { display: none; text-align: center; padding: 50px; background: white; color: #333; border: 10px solid var(--purple); width: 800px; margin: 50px auto; position: relative; }
+        .cert-name { font-size: 3rem; margin: 20px 0; color: var(--purple); font-weight: 900; }
+
+        /* الشات */
+        .chat-widget { position: fixed; bottom: 20px; left: 20px; z-index: 3000; }
+        .chat-btn { width: 60px; height: 60px; background: var(--purple); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.5rem; cursor: pointer; box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
+        .chat-box { position: absolute; bottom: 80px; left: 0; width: 300px; height: 400px; background: white; border-radius: 15px; display: none; flex-direction: column; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+        .chat-header { background: var(--purple); color: white; padding: 15px; font-weight: bold; }
+        .chat-messages { flex: 1; padding: 10px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+        .msg { padding: 8px 12px; border-radius: 10px; max-width: 80%; font-size: 0.9rem; }
+        .msg.user { background: #eee; align-self: flex-start; }
+        .msg.admin { background: var(--purple); color: white; align-self: flex-end; }
+        .chat-input { display: flex; padding: 10px; border-top: 1px solid #eee; }
+        .chat-input input { flex: 1; border: none; padding: 8px; outline: none; }
+
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <div class="mesh-bg"></div>
+    <header class="main-header glass">
+    <nav>
+        <a href="index.html" class="logo-container">
+            <img src="https://b.top4top.io/p_3691zlrwu1.jpg" alt="Logo" class="logo-img">
+            <div class="brand-name"><span style="color:var(--navy)">Are You</span>&nbsp;<span style="color:var(--purple)">Agency</span></div>
+        </a>
+        <div class="nav-right">
+    
+    <!-- جرس التنبيهات الجديد -->
+    <div class="notification-wrapper">
+        <div class="notification-bell" onclick="toggleNotifications()">
+            <i class="fas fa-bell"></i>
+            <span class="notification-badge" id="notifBadge" style="display:none;">0</span>
+        </div>
+        <div class="notification-dropdown" id="notifDropdown">
+            <div class="notif-header">
+                <span><i class="fas fa-bell"></i> الإشعارات</span>
+                <i class="fas fa-check-double" onclick="markAllAsRead()" title="تحديد الكل كمقروء"></i>
+            </div>
+            <div class="notif-list" id="notifList">
+                <!-- سيتم ملء التنبيهات هنا برمجياً -->
+            </div>
+        </div>
+    </div>
+
+    <!-- اسم المستخدم -->
+    <a href="profile.html" style="text-decoration:none; display:flex; align-items:center;">
+        <span id="userDisplayName" style="font-weight: 900; color: var(--purple); margin-left: 15px; font-size: 0.9rem; cursor:pointer;"></span>
+    </a>
+    
+    <!-- زر الهامبرغر -->
+    <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+</div>
+    </nav>
+</header>
+
+<!-- القائمة الجانبية (المنيو) -->
+<aside class="side-menu glass" id="sideMenu">
+    <ul class="menu-list">
+        <li><a href="index.html"><i class="fas fa-home"></i> الرئيسية</a></li>
+        <li><a href="academy.html"><i class="fas fa-graduation-cap"></i> الأكاديمية</a></li>
+        <li><a href="cv-builder.html"><i class="fas fa-file-invoice"></i> سيفيي</a></li>
+        <li><a href="consultations.html"><i class="fas fa-handshake"></i> استشاراتي</a></li>
+        <li><a href="profile.html"><i class="fas fa-user"></i> حسابي</a></li>
+        
+        <!-- زر تغيير اللغة الجديد في المنيو -->
+        <li><a href="#" onclick="toggleLanguage(); return false;"><i class="fas fa-globe"></i> <span id="langBtnText">English</span></a></li>
+        
+        <li class="logout-item"><a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> تسجيل الخروج</a></li>
+    </ul>
+</aside>
+
+    <main class="page-container">
+        <h2 class="section-title">كورساتي</h2>
+        <div class="courses-grid" id="enrolledGrid"></div>
+
+        <h2 class="section-title" style="margin-top:50px;">مكتبة الدورات</h2>
+        <div class="courses-grid" id="libraryGrid"></div>
+    </main>
+
+    <!-- واجهة المحاضرات -->
+    <div class="player-overlay" id="playerOverlay">
+        <div class="player-grid">
+            <div class="video-side">
+                <div style="margin-bottom:20px; display:flex; justify-content:space-between;">
+                    <h2 id="currentCourseName">اسم الدورة</h2>
+                    <button onclick="closePlayer()" style="background:red; color:white; border:none; padding:5px 15px; border-radius:5px; cursor:pointer;">إغلاق</button>
+                </div>
+                
+                <div id="videoContainer">
+                    <video id="mainVideo" controls controlsList="nodownload"></video>
+                </div>
+
+                <div id="quizContainer" class="quiz-box">
+                    <h3 id="quizQuestion">سؤال الاختبار؟</h3>
+                    <div id="quizOptions"></div>
+                </div>
+
+                <div id="certificateBox" class="cert-container">
+                    <p>تشهد AreYouAgency بأن</p>
+                    <div class="cert-name" id="certUserName">اسم المستخدم</div>
+                    <p>قد اجتاز بنجاح دورة</p>
+                    <h2 id="certCourseName">اسم الدورة</h2>
+                    <p>بتاريخ: <span id="certDate"></span></p>
+                    <button onclick="window.print()" style="margin-top:20px; background:var(--purple); color:white; border:none; padding:10px 20px; border-radius:5px;">تحميل الشهادة</button>
+                </div>
+            </div>
+
+            <div class="lessons-sidebar" id="lessonsSidebar">
+                <h3>المحتوى الدراسي</h3>
+                <div id="lessonsList" style="margin-top:20px;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- مودال معلومات الدورة قبل الاشتراك -->
+    <div id="courseInfoModal" class="player-overlay" style="background:rgba(0,0,0,0.9); display:none; align-items:center; justify-content:center;">
+        <div class="glass" style="width:500px; padding:30px; border-radius:20px; color:var(--navy);">
+            <h2 id="infoTitle">اسم الدورة</h2>
+            <p id="infoDesc" style="margin:20px 0;"></p>
+            <ul style="text-align:right; margin-bottom:20px; list-style:none;">
+                <li id="infoVideosCount"></li>
+                <li id="infoQuizzesCount"></li>
+                <li style="color:red; font-weight:bold;">* ملاحظة: يجب النجاح في الاختبارات لفتح الدروس التالية.</li>
+            </ul>
+            <h3 id="infoPrice" style="color:var(--purple); font-size:1.5rem;"></h3>
+            <div style="display:flex; gap:10px; margin-top:20px;">
+                <button class="ans-btn" style="background:var(--purple); color:white;" onclick="confirmEnroll()">تأكيد الاشتراك</button>
+                <button class="ans-btn" style="border-color:#ccc; color:#666;" onclick="document.getElementById('courseInfoModal').style.display='none'">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- الشات -->
+    <div class="chat-widget">
+        <div class="chat-box" id="chatBox">
+            <div class="chat-header">الدعم الفني والمدربين</div>
+            <div class="chat-messages" id="chatMessages"></div>
+            <div class="chat-input">
+                <input type="text" id="chatInputText" placeholder="اكتب سؤالك هنا...">
+                <button onclick="sendMessage()" style="background:var(--purple); color:white; border:none; padding:5px 10px; border-radius:5px;">إرسال</button>
+            </div>
+        </div>
+        <div class="chat-btn" onclick="toggleChat()"><i class="fas fa-comments"></i></div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        let currentCourse = null;
+        let activeVideoIndex = 0;
+        let selectedCourseId = null;
+
+        // تحميل الدورات
+        function loadCourses() {
+            const allCourses = JSON.parse(localStorage.getItem('agency_courses')) || [];
+            const user = JSON.parse(localStorage.getItem('currentUser'));
+            const enrolled = JSON.parse(localStorage.getItem('agency_enrollments')) || [];
+            
+            const libraryGrid = document.getElementById('libraryGrid');
+            const enrolledGrid = document.getElementById('enrolledGrid');
+            
+            libraryGrid.innerHTML = '';
+            enrolledGrid.innerHTML = '';
+
+            allCourses.filter(c => c.status === 'published').forEach(course => {
+                const isEnrolled = enrolled.find(e => e.userEmail === user.email && e.courseId === course.id);
+                
+                const card = `
+                    <div class="course-card glass" onclick="${isEnrolled ? `openPlayer('${course.id}')` : `showCourseInfo('${course.id}')`}">
+                        <div class="thumb" style="background-image:url('${course.thumbnail}')"></div>
+                        <div class="card-body">
+                            <h3>${course.title}</h3>
+                            <p style="color:var(--purple); font-weight:bold;">${isEnrolled ? 'مشترك' : course.price + ' JOD'}</p>
+                        </div>
+                    </div>
+                `;
+                
+                if(isEnrolled) enrolledGrid.innerHTML += card;
+                else libraryGrid.innerHTML += card;
+            });
+        }
+
+        function showCourseInfo(id) {
+            const courses = JSON.parse(localStorage.getItem('agency_courses'));
+            const c = courses.find(x => x.id === id);
+            selectedCourseId = id;
+            
+            document.getElementById('infoTitle').innerText = c.title;
+            document.getElementById('infoDesc').innerText = c.desc;
+            document.getElementById('infoVideosCount').innerText = "✓ عدد الفيديوهات: " + c.videos.length;
+            document.getElementById('infoQuizzesCount').innerText = "✓ عدد الاختبارات المرحلية: " + c.videos.filter(v => v.quizAfter).length;
+            document.getElementById('infoPrice').innerText = "السعر: " + c.price + " JOD";
+            
+            document.getElementById('courseInfoModal').style.display = 'flex';
+        }
+
+       function confirmEnroll() {
+    const user = JSON.parse(localStorage.getItem('currentUser'));
+    let enrolled = JSON.parse(localStorage.getItem('agency_enrollments')) || [];
+    
+    enrolled.push({
+        userEmail: user.email,
+        courseId: selectedCourseId,
+        progress: 0,
+        passedQuizzes: [],
+        completed: false
+    });
+    
+    localStorage.setItem('agency_enrollments', JSON.stringify(enrolled));
+
+    // === هذا هو سطر التنبيه الجديد ===
+    createNotification(user.email, 'تم الاشتراك في الدورة 🎓', 'تهانينا! لقد انضممت بنجاح لدورة ' + document.getElementById('infoTitle').innerText + '، يمكنك البدء الآن.', 'academy.html');
+
+    alert("تم الاشتراك بنجاح!");
+    document.getElementById('courseInfoModal').style.display = 'none';
+    loadCourses();
+}
+        function openPlayer(id) {
+            const courses = JSON.parse(localStorage.getItem('agency_courses'));
+            currentCourse = courses.find(x => x.id === id);
+            
+            document.getElementById('currentCourseName').innerText = currentCourse.title;
+            document.getElementById('playerOverlay').style.display = 'block';
+            
+            renderLessonsList();
+            playVideo(0);
+        }
+
+        function renderLessonsList() {
+            const user = JSON.parse(localStorage.getItem('currentUser'));
+            const enrollment = (JSON.parse(localStorage.getItem('agency_enrollments')) || [])
+                                .find(e => e.userEmail === user.email && e.courseId === currentCourse.id);
+            
+            const list = document.getElementById('lessonsList');
+            list.innerHTML = '';
+            
+            currentCourse.videos.forEach((vid, index) => {
+                // الفيديو يكون مقفل إذا لم ينجح اليوزر في الكويز الخاص بالفيديو السابق
+                let isLocked = false;
+                if (index > 0) {
+                    const prevVid = currentCourse.videos[index - 1];
+                    if (prevVid.quizAfter && !enrollment.passedQuizzes.includes(index - 1)) {
+                        isLocked = true;
+                    }
+                }
+
+                list.innerHTML += `
+                    <div class="lesson-item ${index === activeVideoIndex ? 'active' : ''} ${isLocked ? 'locked' : ''}" 
+                         onclick="${isLocked ? '' : `playVideo(${index})`}">
+                        <span>${index + 1}. ${vid.title}</span>
+                        <i class="fas ${isLocked ? 'fa-lock' : (enrollment.progress > index ? 'fa-check-circle' : 'fa-play-circle')}"></i>
+                    </div>
+                `;
+            });
+            
+            // إضافة امتحان الفاينل في النهاية
+            const allVideosPassed = currentCourse.videos.every((v, i) => !v.quizAfter || enrollment.passedQuizzes.includes(i));
+            list.innerHTML += `
+                <div class="lesson-item ${allVideosPassed ? '' : 'locked'}" style="border: 2px solid gold;" 
+                     onclick="${allVideosPassed ? 'startFinalExam()' : ''}">
+                    <span>اختبار الشهادة النهائي</span>
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+            `;
+        }
+
+        function playVideo(index) {
+            activeVideoIndex = index;
+            const vid = currentCourse.videos[index];
+            
+            document.getElementById('videoContainer').style.display = 'block';
+            document.getElementById('quizContainer').style.display = 'none';
+            document.getElementById('certificateBox').style.display = 'none';
+            
+            const player = document.getElementById('mainVideo');
+            player.src = vid.url;
+            player.play();
+
+            player.onended = () => {
+                if (vid.quizAfter) {
+                    startQuiz(index);
+                } else {
+                    updateProgress(index);
+                }
+            };
+            
+            renderLessonsList();
+        }
+
+        function startQuiz(vidIndex) {
+            const vid = currentCourse.videos[vidIndex];
+            document.getElementById('videoContainer').style.display = 'none';
+            document.getElementById('quizContainer').style.display = 'block';
+            
+            // منطق اختيار 5 أسئلة عشوائية من 10 محددة لهذا الفيديو
+            // (في هذا الكود التجريبي نختار من بنك الأسئلة الكلي للدورة)
+            const pool = currentCourse.questionBank.sort(() => 0.5 - Math.random()).slice(0, 5);
+            let currentQIndex = 0;
+            let score = 0;
+
+            function showQuestion() {
+                const q = pool[currentQIndex];
+                document.getElementById('quizQuestion').innerText = `سؤال ${currentQIndex + 1}: ${q.q}`;
+                const optBox = document.getElementById('quizOptions');
+                optBox.innerHTML = '';
+                
+                q.options.forEach((opt, i) => {
+                    const btn = document.createElement('button');
+                    btn.className = 'ans-btn';
+                    btn.innerText = opt;
+                    btn.onclick = () => {
+                        if(i === q.correct) score++;
+                        currentQIndex++;
+                        if(currentQIndex < pool.length) showQuestion();
+                        else finishQuiz();
+                    };
+                    optBox.appendChild(btn);
+                });
+            }
+
+            function finishQuiz() {
+                if(score >= 4) { // النجاح من 80%
+                    alert("أحسنت! لقد نجحت بنتيجة " + score + "/5. تم فتح المحتوى التالي.");
+                    let enrolls = JSON.parse(localStorage.getItem('agency_enrollments'));
+                    const user = JSON.parse(localStorage.getItem('currentUser'));
+                    let e = enrolls.find(x => x.userEmail === user.email && x.courseId === currentCourse.id);
+                    if(!e.passedQuizzes.includes(vidIndex)) e.passedQuizzes.push(vidIndex);
+                    localStorage.setItem('agency_enrollments', JSON.stringify(enrolls));
+                    renderLessonsList();
+                } else {
+                    alert("للأسف لم تنجح (النتيجة " + score + "/5). يجب إعادة مشاهدة الفيديو والاختبار.");
+                    playVideo(vidIndex);
+                }
+            }
+
+            showQuestion();
+        }
+
+        function startFinalExam() {
+            // امتحان الفاينل يكون أصعب وأشمل
+            alert("بدء الامتحان النهائي للحصول على الشهادة...");
+            // (نفس منطق الكويز ولكن بـ 20 سؤال مثلاً)
+            const user = JSON.parse(localStorage.getItem('currentUser'));
+            showCertificate(user.name, currentCourse.title);
+        }
+
+        function showCertificate(name, course) {
+            document.getElementById('videoContainer').style.display = 'none';
+            document.getElementById('quizContainer').style.display = 'none';
+            document.getElementById('certificateBox').style.display = 'block';
+            
+            document.getElementById('certUserName').innerText = name;
+            document.getElementById('certCourseName').innerText = course;
+            document.getElementById('certDate').innerText = new Date().toLocaleDateString();
+            
+            // إغلاق الدورة في الداتا
+            let enrolls = JSON.parse(localStorage.getItem('agency_enrollments'));
+            let e = enrolls.find(x => x.courseId === currentCourse.id);
+            e.completed = true;
+            localStorage.setItem('agency_enrollments', JSON.stringify(enrolls));
+        }
+
+        function closePlayer() {
+            document.getElementById('playerOverlay').style.display = 'none';
+            document.getElementById('mainVideo').pause();
+            loadCourses();
+        }
+
+        // نظام الشات
+        function toggleChat() {
+            const box = document.getElementById('chatBox');
+            box.style.display = box.style.display === 'flex' ? 'none' : 'flex';
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chatInputText');
+            if(!input.value) return;
+            
+            const user = JSON.parse(localStorage.getItem('currentUser'));
+            let messages = JSON.parse(localStorage.getItem('agency_messages')) || [];
+            
+            messages.push({
+                sender: user.email,
+                name: user.name,
+                text: input.value,
+                time: new Date().toLocaleTimeString()
+            });
+            
+            localStorage.setItem('agency_messages', JSON.stringify(messages));
+            input.value = '';
+            renderMessages();
+        }
+
+        function renderMessages() {
+            const user = JSON.parse(localStorage.getItem('currentUser'));
+            const messages = JSON.parse(localStorage.getItem('agency_messages')) || [];
+            const container = document.getElementById('chatMessages');
+            container.innerHTML = '';
+            
+            messages.forEach(m => {
+                const div = document.createElement('div');
+                div.className = `msg ${m.sender === user.email ? 'user' : 'admin'}`;
+                div.innerHTML = `<strong>${m.name}:</strong> ${m.text}`;
+                container.appendChild(div);
+            });
+            container.scrollTop = container.scrollHeight;
+        }
+
+        loadCourses();
+        setInterval(renderMessages, 2000); // تحديث الشات تلقائياً
+    </script>
+</body>
+</html>

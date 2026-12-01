@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <title>لوحة التحكم الشاملة | AreYouAgency</title>
+    <link rel="icon" type="image/png" href="https://i.top4top.io/p_33318m67m1.png">
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getDatabase, ref, set, onValue, remove } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+        import { getAuth, createUserWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyD29RoNaWpF08jHNPyUJ8wR0OseZI78m6o",
+            authDomain: "areyouagency-web.firebaseapp.com",
+            databaseURL: "https://areyouagency-web-default-rtdb.firebaseio.com",
+            projectId: "areyouagency-web"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+        const auth = getAuth(app);
+
+        // نظام حماية الدخول: التأكد من الرتبة والصلاحية
+        const user = JSON.parse(localStorage.getItem("currentUser"));
+        const allowed = ["super_admin", "admin", "specialist", "consultant", "cv_specialist"]; 
+        
+        if (!user || !allowed.includes(user.role)) {
+            window.location.href = "auth.html";
+        }
+
+        // دالة تسجيل الخروج العالمية
+        function logout() {
+            if(confirm("هل أنت متأكد من تسجيل الخروج؟")) {
+                localStorage.removeItem("currentUser");
+                signOut(auth).then(() => {
+                    window.location.href = "auth.html";
+                }).catch((error) => {
+                    console.error("Error signing out: ", error);
+                });
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            // تحميل بيانات المدير
+            const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+            if (currentUser) {
+                document.getElementById("admName").innerText = currentUser.name;
+            }
+            
+            // إظهار العناصر حسب الرتبة باستخدام نظام RBAC
+            if(hasRole("admin") || hasRole("super_admin")) {
+                document.querySelectorAll(".admin-only").forEach(el => el.classList.remove("hidden"));
+            }
+            if(hasRole("consultant") || hasRole("admin") || hasRole("super_admin")) {
+                document.querySelectorAll(".consultant-only").forEach(el => el.classList.remove("hidden"));
+            }
+            if(hasRole("specialist") || hasRole("admin") || hasRole("super_admin")) {
+                document.querySelectorAll(".specialist-only").forEach(el => el.classList.remove("hidden"));
+            }
+            
+            // Super admin specific features
+            if(hasRole("super_admin")) {
+                document.getElementById("admName").innerHTML = currentUser.name + ' <span style="background:var(--purple);padding:2px 8px;border-radius:6px;font-size:0.7rem;">SUPER ADMIN</span>';
+            }
+
+            // تشغيل الإحصائيات عند البداية
+            updateStats();
+            loadPrices();
+            renderUsers();
+            renderAdsTable();
+        });
+
+        // Helper function to check user role
+        function hasRole(role) {
+            const user = JSON.parse(localStorage.getItem("currentUser"));
+            return user && user.role === role;
+        }
+
+        // التبديل بين التبويبات
+        function showTab(id) {
+            document.querySelectorAll(".tab-content").forEach(t => t.classList.remove("active"));
+            document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
+            document.getElementById(id).classList.add("active");
+            document.querySelector(`[onclick="showTab(\'${id}\')"]`).classList.add("active");
+            
+            if(id === "stats") updateStats();
+            if(id === "pricing-mgmt") loadPrices();
+            if(id === "users-mgmt") renderUsers();
+            if(id === "ads-mgmt") renderAdsTable();
+        }
+
+        // حفظ الأسعار
+        function saveAdminPrices() {
+            const p = { 
+                p30: parseFloat(document.getElementById("p30In").value) || 0, 
+                p60: parseFloat(document.getElementById("p60In").value) || 0, 
+                p90: parseFloat(document.getElementById("p90In").value) || 0,
+                pPdf: parseFloat(document.getElementById("pPdfIn").value) || 0 
+            };
+            localStorage.setItem("agency_consult_prices", JSON.stringify(p));
+            alert("تم تحديث الأسعار بنجاح في الموقع");
+        }
+
+        function loadPrices() {
+            const p = JSON.parse(localStorage.getItem("agency_consult_prices")) || { p30: 15, p60: 30, p90: 45, pPdf: 15 };
+            document.getElementById("p30In").value = p.p30;
+            document.getElementById("p60In").value = p.p60;
+            document.getElementById("p90In").value = p.p90;
+            document.getElementById("pPdfIn").value = p.pPdf || 0;
+        }
+
+        function updateStats() {
+            const u = JSON.parse(localStorage.getItem("agency_users")) || [];
+            const c = JSON.parse(localStorage.getItem("agency_consultations")) || [];
+            const crs = JSON.parse(localStorage.getItem("agency_courses")) || [];
+            document.getElementById("statUsers").innerText = u.length;
+            document.getElementById("statConsults").innerText = c.length;
+            document.getElementById("statCourses").innerText = crs.length;
+        }
+
+        function renderUsers() {
+            const users = JSON.parse(localStorage.getItem("agency_users")) || [];
+            const tbody = document.getElementById("usersTableBody");
+            tbody.innerHTML = '';
+            users.forEach(u => {
+                tbody.innerHTML += `<tr><td>${u.name}</td><td>${u.email}</td><td>${u.role}</td><td><button class="btn btn-red" onclick="deleteUser('${u.email}')">حذف</button></td></tr>`;
+            });
+        }
+
+        // Ads Management Functions
+        async function addNewAd() {
+            const img = document.getElementById('adImgUrl').value;
+            const link = document.getElementById('adLinkUrl').value;
+            const dur = document.getElementById('adDuration').value || 5;
+            if (!img || !link) {
+                alert("أكمل البيانات");
+                return;
+            }
+            try {
+                const newAdRef = ref(db, 'ads/' + Date.now());
+                await set(newAdRef, { img, link, duration: parseInt(dur) * 1000 });
+                alert("تمت الإضافة بنجاح");
+                document.getElementById('adImgUrl').value = '';
+                document.getElementById('adLinkUrl').value = '';
+                document.getElementById('adDuration').value = '';
+                renderAdsTable();
+            } catch (e) {
+                console.error("Error adding ad: ", e);
+                alert("خطأ في إضافة الإعلان: " + e.message);
+            }
+        }
+
+        function renderAdsTable() {
+            const adsRef = ref(db, 'ads');
+            onValue(adsRef, (snapshot) => {
+                const ads = [];
+                snapshot.forEach((childSnapshot) => {
+                    ads.push({ id: childSnapshot.key, ...childSnapshot.val() });
+                });
+                const tbody = document.getElementById('adsTableBody');
+                if (!tbody) return;
+                tbody.innerHTML = '';
+                ads.forEach(ad => {
+                    tbody.innerHTML += `<tr>
+                        <td><img src="${ad.img}" style="width:100px; height:50px; object-fit:cover;"></td>
+                        <td>${ad.link}</td>
+                        <td>${ad.duration / 1000}s</td>
+                        <td><button class="btn btn-red" onclick="deleteAd('${ad.id}')">حذف</button></td>
+                    </tr>`;
+                });
+            });
+        }
+
+        async function deleteAd(id) {
+            if (confirm("هل أنت متأكد من حذف هذا الإعلان؟")) {
+                try {
+                    const adRef = ref(db, 'ads/' + id);
+                    await remove(adRef);
+                    alert("تم حذف الإعلان بنجاح");
+                } catch (e) {
+                    console.error("Error deleting ad: ", e);
+                    alert("خطأ في حذف الإعلان: " + e.message);
+                }
+            }
+        }
+        
+        // دالة يستخدمها السوبر أدمن لإنشاء حساب لمختص جديد (Specialist/Consultant)
+        // Make sure to import createUserWithEmailAndPassword and set from firebase/auth and firebase/database respectively.
+        async function createStaffAccount(email, password, name, role) {
+            try {
+                const res = await createUserWithEmailAndPassword(auth, email, password);
+                await set(ref(db, 'users/' + res.user.uid), {
+                    name: name,
+                    email: email,
+                    role: role, 
+                    registeredBy: user.email
+                });
+                alert(`تم إنشاء حساب ${role} بنجاح`);
+            } catch (e) {
+                alert('تعذر إنشاء الحساب: ' + e.message);
+            }
+        }
+
+        // Helper for user deletion (assuming similar Firebase structure)
+        async function deleteUser(emailToDelete) {
+            if (confirm("هل أنت متأكد من حذف هذا المستخدم؟")) {
+                try {
+                    // This would typically involve a Cloud Function for security reasons
+                    // For now, let's simulate deletion from local storage only
+                    let users = JSON.parse(localStorage.getItem("agency_users")) || [];
+                    users = users.filter(u => u.email !== emailToDelete);
+                    localStorage.setItem("agency_users", JSON.stringify(users));
+                    alert("تم حذف المستخدم بنجاح");
+                    renderUsers();
+                } catch (e) {
+                    console.error("Error deleting user: ", e);
+                    alert("خطأ في حذف المستخدم: " + e.message);
+                }
+            }
+        }
+
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --navy: #080912; --purple: #71338a; --glass: rgba(255, 255, 255, 0.03); --border: rgba(255, 255, 255, 0.1); }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+        body { background: var(--navy); color: #e0e0e0; display: flex; overflow: hidden; }
+        
+        /* Sidebar */
+        .sidebar { width: 280px; height: 100vh; background: rgba(0,0,0,0.5); padding: 25px; border-left: 1px solid var(--border); position: fixed; z-index: 100; }
+        .sidebar h2 { color: white; margin-bottom: 30px; display: flex; align-items: center; gap: 10px; }
+        .sidebar .nav-item { padding: 12px 15px; border-radius: 12px; cursor: pointer; margin-bottom: 8px; color: #999; transition: 0.3s; display: flex; align-items: center; gap: 12px; }
+        .sidebar .nav-item:hover, .sidebar .nav-item.active { background: var(--purple); color: white; }
+        .sidebar .logout-btn { margin-top: auto; color: #ff4d4d !important; border: 1px solid rgba(255, 77, 77, 0.2); }
+        .sidebar .logout-btn:hover { background: #ff4d4d !important; color: white !important; }
+        
+        /* Content Area */
+        .main-content { margin-right: 280px; width: calc(100% - 280px); height: 100vh; overflow-y: auto; padding: 40px; }
+        .glass-panel { background: var(--glass); backdrop-filter: blur(10px); border-radius: 20px; padding: 30px; border: 1px solid var(--border); margin-bottom: 30px; }
+        
+        /* UI Elements */
+        table { width: 100%; border-collapse: collapse; text-align: right; margin-top: 20px; }
+        th, td { padding: 15px; border-bottom: 1px solid var(--border); }
+        th { color: var(--purple); font-weight: 900; }
+        .btn { padding: 10px 20px; border-radius: 8px; border: none; cursor: pointer; font-weight: bold; transition: 0.3s; }
+        .btn-purple { background: var(--purple); color: white; }
+        .btn-red { background: #c0392b; color: white; }
+        input, textarea, select { width: 100%; padding: 12px; margin: 10px 0; border-radius: 8px; border: 1px solid #333; background: #111; color: white; }
+        
+        .badge { padding: 5px 10px; border-radius: 6px; font-size: 0.8rem; font-weight: bold; }
+        .badge-pending { background: #f39c1222; color: #f39c12; }
+        .badge-confirmed { background: #71338a22; color: #71338a; }
+        
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: fadeIn 0.4s; }
+        .hidden { display: none; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar" style="display: flex; flex-direction: column;">
+        <div>
+            <h2>Admin Panel</h2>
+            <p style="color:var(--purple); margin-bottom:20px; font-weight: bold;">مرحباً: <span id="admName"></span></p>
+            <nav>
+			    <div class="nav-item" onclick="showTab('ads-mgmt')"><i class="fas fa-ad"></i> إدارة الإعلانات</div>
+                <div class="nav-item active" onclick="showTab('stats')"><i class="fas fa-chart-pie"></i> الإحصائيات</div>
+                
+                <div class="admin-only hidden">
+                    <div class="nav-item" onclick="showTab('users-mgmt')"><i class="fas fa-users-cog"></i> إدارة الهويات</div>
+                    <div class="nav-item" onclick="showTab('pricing-mgmt')"><i class="fas fa-tags"></i> إدارة الأسعار</div>
+                </div>
+
+                <div class="consultant-only hidden">
+                    <div class="nav-item" onclick="showTab('consult-mgmt')"><i class="fas fa-handshake"></i> إدارة الاستشارات</div>
+                </div>
+
+                <div class="specialist-only hidden">
+                    <div class="nav-item" onclick="showTab('course-builder')"><i class="fas fa-graduation-cap"></i> منشئ الدورات</div>
+                </div>
+
+                <div class="nav-item" onclick="showTab('chat-admin')"><i class="fas fa-comments"></i> شات الدعم</div>
+            </nav>
+        </div>
+        
+        <!-- زر تسجيل الخروج المضاف -->
+        <div class="nav-item logout-btn" onclick="logout()" style="margin-top: auto;">
+            <i class="fas fa-sign-out-alt"></i> تسجيل الخروج
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <!-- الإحصائيات -->
+        <div id="stats" class="tab-content active">
+            <h2>إحصائيات المنصة العامة</h2>
+            <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:20px; margin-top:20px;">
+                <div class="glass-panel" style="text-align:center;">
+                    <h3 id="statUsers" style="font-size: 2.5rem; color: var(--purple);">0</h3><p>مستخدم مسجل</p>
+                </div>
+                <div class="glass-panel" style="text-align:center;">
+                    <h3 id="statConsults" style="font-size: 2.5rem; color: var(--purple);">0</h3><p>طلب استشارة</p>
+                </div>
+                <div class="glass-panel" style="text-align:center;">
+                    <h3 id="statCourses" style="font-size: 2.5rem; color: var(--purple);">0</h3><p>دورة تعليمية</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- إدارة الهويات (Admin Only) -->
+        <div id="users-mgmt" class="tab-content">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+                <h2>إدارة الموظفين والعملاء</h2>
+                <button class="btn btn-purple" onclick="openUserModal()">+ إضافة حساب جديد</button>
+            </div>
+            <div class="glass-panel">
+                <table>
+                    <thead><tr><th>الاسم</th><th>البريد</th><th>الرتبة</th><th>الإجراء</th></tr></thead>
+                    <tbody id="usersTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- إدارة الأسعار (Admin Only) -->
+        <div id="pricing-mgmt" class="tab-content">
+            <h2>إدارة أسعار الخدمات (JOD)</h2>
+            <div class="glass-panel" style="max-width: 500px;">
+                <h3 style="color:var(--purple); margin-bottom:15px;">جلسات الاستشارة</h3>
+                <label>30 دقيقة</label><input type="number" id="p30In">
+                <label>60 دقيقة</label><input type="number" id="p60In">
+                <label>90 دقيقة</label><input type="number" id="p90In">
+                
+                <h3 style="color:var(--purple); margin:20px 0 10px;">باقة السيرة الذاتية</h3>
+                <label>سعر بناء CV (PDF)</label><input type="number" id="pPdfIn">
+                
+                <button class="btn btn-purple" style="width:100%; margin-top:20px;" onclick="saveAdminPrices()">حفظ التعديلات</button>
+            </div>
+        </div>
+
+        <!-- الأقسام الأخرى (تظهر حسب الرتبة) -->
+        <div id="consult-mgmt" class="tab-content">
+            <h2>إدارة الاستشارات</h2>
+            <div class="glass-panel"><table id="adminConsultTable">...</table></div>
+        </div>
+
+        <div id="course-builder" class="tab-content">
+            <h2>بناء الكورسات</h2>
+            <div class="glass-panel">...</div>
+        </div>
+
+        <div id="chat-admin" class="tab-content">
+            <h2>شات الدعم الفني</h2>
+            <div class="glass-panel">...</div>
+        </div>
+		<div id="ads-mgmt" class="tab-content">
+            <h2>إدارة إعلانات الصفحة الرئيسية</h2>
+            <div class="glass-panel">
+                <h3>إضافة إعلان جديد</h3>
+                <input type="text" id="adImgUrl" placeholder="رابط صورة الإعلان (URL)" onfocus="this.select();">
+                <input type="text" id="adLinkUrl" placeholder="رابط التوجه عند الضغط (URL)" onfocus="this.select();">
+                <input type="number" id="adDuration" placeholder="مدة العرض بالثواني (افتراضي 5)" onfocus="this.select();">
+                <button class="btn btn-purple" onclick="addNewAd()" style="width:100%; margin-top:10px;">إضافة الإعلان</button>
+            </div>
+            <div class="glass-panel">
+                <h3>الإعلانات الحالية</h3>
+                <table>
+                    <thead><tr><th>الصورة</th><th>الرابط</th><th>المدة</th><th>الإجراء</th></tr></thead>
+                    <tbody id="adsTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
